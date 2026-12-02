@@ -232,10 +232,14 @@ select {
 .error { margin: 0; color: #a2575a; font-size: 15px; }
 .form-foot { display: grid; justify-items: center; gap: 14px; padding-top: 6px; }
 
-.thanks { display: grid; justify-items: center; gap: 14px; text-align: center; padding-block: 20px; }
-.thanks h2 { font-size: clamp(36px, 6vw, 48px); }
-.thanks p { margin: 0; max-width: 40ch; color: var(--ink-soft); }
-.demo-note { font-size: 13px; background: var(--sky); padding: 8px 14px; border-radius: 3px; }
+.done { display: grid; justify-items: center; gap: 14px; text-align: center; padding-block: 20px; }
+.done h2 { font-size: clamp(36px, 6vw, 48px); }
+.done p { margin: 0; max-width: 42ch; color: var(--ink-soft); }
+.summary { width: 100%; margin: 12px 0 10px; text-align: left; border-top: 1px solid var(--line); }
+.summary div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.summary dt { padding-top: 5px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-deep); }
+.summary dd { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.link-btn { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--rose-deep); padding: 4px 0; color: var(--ink); font: 500 13px/1 var(--body); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
 
 footer { padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 8px; text-align: center; }
 footer .names { font-size: 46px; }
@@ -249,6 +253,7 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
   .facts dd { margin: 0; text-align: right; }
   .guest { grid-template-columns: 22px minmax(0, 1fr); }
   .guest select { grid-column: 2; }
+  .summary div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -380,15 +385,17 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
           <div class="form-foot">
             <p class="error" id="error" hidden></p>
             <button class="btn" type="submit" id="submit">Visszajelzés küldése</button>
+            <button class="link-btn" type="button" id="cancel-edit" hidden>Mégse</button>
           </div>
         </form>
       </div>
 
-      <div class="thanks" id="thanks" hidden>
+      <div class="done" id="done-view" hidden>
         <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
-        <h2 id="thanks-title">Köszönjük!</h2>
-        <p id="thanks-text"></p>
-        <p class="demo-note" id="demo-note" hidden>Előnézet: a válasz nem lett elküldve, mert még nincs beállítva a Google Sheets kapcsolat.</p>
+        <h2 id="done-title"></h2>
+        <p id="done-text"></p>
+        <dl class="summary" id="summary"></dl>
+        <button class="btn" type="button" id="edit">Válasz módosítása</button>
       </div>
     </div>
     </div>
@@ -406,9 +413,13 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmHsdcoqTuVTEml_IRD
 
 const MENUS = ["Hagyományos menü", "Vegetáriánus menü", "Gyerekmenü"];
 const MAX_GUESTS = 10;
+const STORAGE_KEY = "eskuvo-valasz";
+const DEADLINE = new Date("2027-07-31T23:59:59+02:00");
 
 const splash = document.getElementById("splash");
 const form = document.getElementById("rsvp-form");
+const formView = document.getElementById("form-view");
+const doneView = document.getElementById("done-view");
 const attendingOnly = document.getElementById("attending-only");
 const guestsBox = document.getElementById("guests");
 const headcountOut = document.getElementById("headcount");
@@ -416,13 +427,39 @@ const minus = document.getElementById("minus");
 const plus = document.getElementById("plus");
 const errorBox = document.getElementById("error");
 const submitBtn = document.getElementById("submit");
+const cancelBtn = document.getElementById("cancel-edit");
+const editBtn = document.getElementById("edit");
 
 let guests = [{ name: "", menu: MENUS[0] }];
+let saved = loadSaved();
 
 document.getElementById("open-invite").addEventListener("click", () => {
   splash.classList.add("gone");
   document.body.classList.remove("locked");
 });
+
+function loadSaved() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function storeSaved(answer) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(answer));
+  } catch {}
+}
+
+function makeId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+function isClosed() {
+  return new Date() > DEADLINE;
+}
 
 function renderGuests() {
   guestsBox.innerHTML = "";
@@ -470,16 +507,87 @@ function showError(text) {
   errorBox.hidden = false;
 }
 
-function showThanks(family, attending, demo) {
-  document.getElementById("form-view").hidden = true;
-  document.getElementById("thanks").hidden = false;
-  document.getElementById("thanks-title").textContent = "Köszönjük, " + family + "!";
-  document.getElementById("thanks-text").textContent = attending
-    ? "Megkaptuk a válaszotokat. Nagyon várjuk, hogy együtt ünnepeljünk!"
-    : "Köszönjük, hogy jeleztétek. Hiányozni fogtok!";
-  document.getElementById("demo-note").hidden = !demo;
-  document.getElementById("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+function renderSummary(answer) {
+  const rows = [
+    ["Család", answer.family],
+    ["Részt vesztek", answer.attending ? "Igen, ott leszünk" : "Sajnos nem tudunk jönni"]
+  ];
+  if (answer.attending) {
+    rows.push(["Vendégek", answer.guests.map(g => g.name + " – " + g.menu).join("\n")]);
+    rows.push(["Éjszakára", answer.overnight || "–"]);
+    rows.push(["Allergia", answer.allergies || "–"]);
+  }
+  if (answer.message) rows.push(["Üzenet", answer.message]);
+
+  const summary = document.getElementById("summary");
+  summary.innerHTML = "";
+  rows.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = label;
+    dd.textContent = value;
+    row.append(dt, dd);
+    summary.append(row);
+  });
 }
+
+function showDone(justSent) {
+  const title = document.getElementById("done-title");
+  const text = document.getElementById("done-text");
+  const summary = document.getElementById("summary");
+
+  if (!saved) {
+    title.textContent = "A válaszadás lezárult";
+    text.textContent = "A visszajelzési határidő július 31-én lejárt. Ha még szeretnétek jelezni, keressetek minket közvetlenül.";
+    summary.hidden = true;
+    editBtn.hidden = true;
+  } else {
+    title.textContent = "Köszönjük, " + saved.family + "!";
+    let message = "Ezt a választ küldtétek el nekünk.";
+    if (justSent) {
+      message = saved.attending
+        ? "Megkaptuk a válaszotokat. Nagyon várjuk, hogy együtt ünnepeljünk!"
+        : "Megkaptuk a válaszotokat. Hiányozni fogtok!";
+    }
+    message += isClosed()
+      ? " A határidő lejárt, a választ már nem lehet módosítani."
+      : " Ha valami változik, július 31-ig módosíthatjátok.";
+    text.textContent = message;
+    renderSummary(saved);
+    summary.hidden = false;
+    editBtn.hidden = isClosed();
+  }
+
+  formView.hidden = true;
+  doneView.hidden = false;
+}
+
+function fillForm(answer) {
+  form.family.value = answer.family;
+  form.attending.value = answer.attending ? "yes" : "no";
+  attendingOnly.hidden = !answer.attending;
+  guests = answer.attending ? answer.guests.map(g => ({ name: g.name, menu: g.menu })) : [{ name: "", menu: MENUS[0] }];
+  renderGuests();
+  form.overnight.value = answer.overnight;
+  form.allergies.value = answer.allergies;
+  form.message.value = answer.message;
+}
+
+editBtn.addEventListener("click", () => {
+  fillForm(saved);
+  errorBox.hidden = true;
+  submitBtn.textContent = "Módosítás mentése";
+  cancelBtn.hidden = false;
+  doneView.hidden = true;
+  formView.hidden = false;
+  document.getElementById("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+cancelBtn.addEventListener("click", () => {
+  showDone(false);
+  document.getElementById("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -493,36 +601,55 @@ form.addEventListener("submit", async e => {
   if (!attendingValue) return showError("Kérjük, jelöljétek, hogy ott lesztek-e.");
   if (attending && guests.some(g => !g.name.trim())) return showError("Kérjük, minden vendég nevét töltsétek ki.");
 
-  const payload = {
+  const answer = {
+    id: saved ? saved.id : makeId(),
     family: family,
-    attending: attending ? "Igen" : "Nem",
-    headcount: attending ? guests.length : 0,
-    traditional: attending ? guests.filter(g => g.menu === MENUS[0]).length : 0,
-    vegetarian: attending ? guests.filter(g => g.menu === MENUS[1]).length : 0,
-    kids: attending ? guests.filter(g => g.menu === MENUS[2]).length : 0,
-    guests: attending ? guests.map(g => g.name.trim() + " (" + g.menu + ")").join("; ") : "",
+    attending: attending,
+    guests: attending ? guests.map(g => ({ name: g.name.trim(), menu: g.menu })) : [],
     overnight: attending ? form.overnight.value : "",
     allergies: attending ? form.allergies.value.trim() : "",
     message: form.message.value.trim()
   };
 
-  if (!SCRIPT_URL) return showThanks(family, attending, true);
+  const payload = {
+    id: answer.id,
+    family: answer.family,
+    attending: attending ? "Igen" : "Nem",
+    headcount: answer.guests.length,
+    traditional: answer.guests.filter(g => g.menu === MENUS[0]).length,
+    vegetarian: answer.guests.filter(g => g.menu === MENUS[1]).length,
+    kids: answer.guests.filter(g => g.menu === MENUS[2]).length,
+    guests: answer.guests.map(g => g.name + " (" + g.menu + ")").join("; "),
+    overnight: answer.overnight,
+    allergies: answer.allergies,
+    message: answer.message
+  };
 
+  const buttonText = submitBtn.textContent;
   submitBtn.disabled = true;
   submitBtn.textContent = "Küldés…";
   try {
     const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
     const result = await res.json();
-    if (!result.ok) throw new Error();
-    showThanks(family, attending, false);
+    if (result.closed) {
+      showError("A visszajelzési határidő lejárt, a választ már nem tudjuk fogadni.");
+    } else if (!result.ok) {
+      throw new Error();
+    } else {
+      saved = answer;
+      storeSaved(answer);
+      showDone(true);
+      document.getElementById("rsvp").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   } catch {
     showError("Nem sikerült elküldeni. Ellenőrizzétek az internetkapcsolatot, és próbáljátok újra.");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Visszajelzés küldése";
   }
+  submitBtn.disabled = false;
+  submitBtn.textContent = buttonText;
 });
 
 renderGuests();
+if (saved || isClosed()) showDone(false);
 </script>
 </body>
 </html>

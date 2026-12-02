@@ -9,7 +9,7 @@
 4. Authorize (Advanced → Go to project → Allow), then copy the Web app URL ending in `/exec`.
 5. In `index.html`, paste it into `const SCRIPT_URL = "";`.
 
-The first answer creates a `Válaszok` tab with a header row. After editing `Code.gs`, use
+The first answer creates two tabs: `Visszajelzések` (one row per family, updated when they edit) and `Napló` (every submission, including edits). After editing `Code.gs`, use
 Deploy → Manage deployments → Edit → Version: New version, so the URL stays the same.
 
 ## 2. Hosting (GitHub Pages)
