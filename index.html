@@ -8,7 +8,7 @@
 <title>Hanna & Balázs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
 <link rel="preload" as="image" href="images/seal.webp">
 <link rel="preload" as="image" href="images/lace.webp">
 <link rel="preload" as="image" href="images/velvet.jpg">
@@ -22,14 +22,14 @@
   --card: rgba(250, 247, 240, 0.94);
   --ink: #34362d;
   --ink-soft: #5f6054;
-  --sage: #7f8c66;
-  --sage-deep: #55623f;
-  --sage-light: #d3d8c2;
+  --sage: #6c7158;
+  --sage-deep: #393f2c;
+  --sage-light: #dfdccd;
   --lace: #f8f4ea;
   --beige: #e9dcc0;
   --line: rgba(52, 54, 45, 0.16);
   --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
-  --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --script: "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
   --hand: "Monsieur La Doulaise", "Pinyon Script", "Snell Roundhand", cursive;
   --type: "Courier Prime", "Courier New", Courier, monospace;
   --moss: #393f2c;
@@ -62,11 +62,12 @@ p { margin: 0; }
   padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
 .names, .script { font-family: var(--script); font-weight: 400; line-height: 1.15; }
+.hero, .postcard-face { --script: "Pinyon Script", "Snell Roundhand", cursive; }
 .caps { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; }
 .section { position: relative; padding-block: clamp(80px, 12vw, 132px); text-align: center; isolation: isolate; }
 .section-title { display: grid; justify-items: center; gap: 12px; margin-bottom: clamp(36px, 6vw, 56px); }
 .section-title .script { font-size: clamp(46px, 8vw, 68px); padding-inline: 0.2em; }
-.section-title .caps { color: var(--ink-soft); }
+.section-title .caps { font-family: var(--type); font-weight: 400; font-size: 14px; letter-spacing: 0.1em; text-transform: none; color: var(--ink-soft); }
 .prose { max-width: 34em; margin: 0 auto; display: grid; gap: 16px; color: var(--ink-soft); }
 .icon { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: url(#ink); }
 
@@ -81,10 +82,23 @@ p { margin: 0; }
   filter: sepia(0.35) brightness(0.8) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.5));
 }
 
-/* Painted foliage running down both sides of each paper section, fading at its ends */
-.side { position: absolute; top: 0; bottom: 0; z-index: -1; width: clamp(60px, 15vw, 280px); pointer-events: none; mix-blend-mode: multiply; opacity: 0.62; background-repeat: repeat-y; background-size: 100% auto; -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent); mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent); }
-.side.left { left: 0; background-image: url("images/side-left.webp"); }
-.side.right { right: 0; background-image: url("images/side-right.webp"); background-position: 0 -300px; transform: scaleX(-1); }
+.sprig-press { width: 92px; transform: rotate(-90deg); margin-block: -14px; }
+.typed { font-family: var(--type); font-size: 14px; letter-spacing: 0.08em; color: var(--ink-soft); }
+
+/* Paper sections: real lace hangs over the velvet where they meet, pressed flowers sit in the corners */
+.paper { position: relative; z-index: 1; background: var(--paper) url("images/paper-grain.jpg"); background-blend-mode: multiply; }
+.flowers { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.press { position: absolute; width: clamp(170px, 24vw, 340px); }
+.press.tl { left: -3%; top: -40px; transform: rotate(-12deg); }
+.press.tr { right: -3%; top: -40px; transform: scaleX(-1) rotate(-14deg); }
+.press.bl { left: -3%; bottom: -50px; transform: scaleY(-1) rotate(8deg); }
+.press.br { right: -3%; bottom: -50px; transform: rotate(168deg); }
+.press.mr { right: -5%; top: 46%; width: clamp(140px, 18vw, 260px); transform: rotate(-100deg); }
+.press.ml { left: -5%; top: 72%; width: clamp(140px, 18vw, 260px); transform: rotate(80deg); }
+.lace-edge { position: absolute; left: 0; right: 0; z-index: 2; height: 62px; pointer-events: none; background: url("images/lace.webp") 0 0 / auto 100% repeat-x; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35)); }
+.lace-edge.up { top: -61px; transform: scaleY(-1); }
+.lace-edge.down { bottom: -61px; }
+.velvet-gap { height: clamp(150px, 15vw, 200px); background: var(--moss) url("images/velvet.jpg"); }
 
 /* Custom scroll indicator that sits over the page instead of a white strip */
 .scroll-thumb {
@@ -272,7 +286,7 @@ p { margin: 0; }
 .typed { font-family: var(--type); font-size: 15px; letter-spacing: 0.08em; color: var(--ink-soft); }
 .letter-text { display: grid; gap: 14px; max-width: 30em; margin: 0 auto; text-align: left; font-family: var(--type); font-size: 16px; line-height: 1.75; color: #3c3b33; }
 .letter-close { margin-top: 10px; }
-.letter .signature { margin-top: 6px; font-family: var(--hand); font-size: clamp(46px, 7vw, 64px); line-height: 1.3; color: var(--ink); }
+.letter .signature { margin-top: 6px; font-family: var(--script); font-size: clamp(46px, 7vw, 64px); line-height: 1.3; color: var(--ink); }
 .letter .oval-photo { margin-bottom: clamp(28px, 5vw, 40px); }
 @media (max-width: 760px) {
   .band-lace { height: 46px; }
@@ -324,10 +338,10 @@ p { margin: 0; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 860px; margin: 0 auto; }
 .fact { display: grid; justify-items: center; gap: 8px; min-width: 0; }
 .fact .icon { width: 76px; height: 76px; color: var(--sage-deep); }
-.fact h3 { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
+.fact h3 { font-family: var(--type); font-weight: 400; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
 .fact p { color: var(--ink-soft); line-height: 1.45; }
 .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 30px 0 26px; }
-.swatch { display: grid; justify-items: center; gap: 8px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.12em; color: var(--ink-soft); }
+.swatch { display: grid; justify-items: center; gap: 8px; font-family: var(--type); font-size: 12px; letter-spacing: 0.12em; color: var(--ink-soft); }
 .swatch i { width: 54px; height: 54px; box-shadow: inset 0 0 0 1px rgba(52, 54, 45, 0.1), 0 4px 10px -6px rgba(30, 38, 30, 0.5); }
 .wink { margin-top: 22px; font-style: italic; }
 .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: 0 auto; align-items: center; text-align: left; }
@@ -341,7 +355,7 @@ p { margin: 0; }
 .practical strong { display: block; font-weight: 600; }
 .practical span { color: var(--ink-soft); line-height: 1.45; }
 .program { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px clamp(18px, 4vw, 44px); margin: 8px auto 30px; max-width: 760px; }
-.program div { display: grid; justify-items: center; gap: 8px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.program div { display: grid; justify-items: center; gap: 8px; font-family: var(--type); font-size: 13px; letter-spacing: 0.06em; color: var(--ink-soft); }
 .program .icon { width: 60px; height: 60px; color: var(--sage-deep); }
 .program-line { width: min(100%, 520px); height: 1px; margin: 0 auto 24px; background: repeating-linear-gradient(90deg, var(--sage) 0 6px, transparent 6px 12px); }
 
@@ -349,14 +363,13 @@ p { margin: 0; }
   appearance: none;
   display: inline-block;
   border: 1px solid var(--sage-deep);
-  background: var(--sage-deep);
+  background: var(--sage-deep) url("images/velvet.jpg");
   color: var(--lace);
-  font: 500 13px/1 var(--ui);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font: 400 14px/1 var(--type);
+  letter-spacing: 0.08em;
   text-decoration: none;
   padding: 16px 28px;
-  border-radius: 999px;
+  border-radius: 2px;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }
@@ -364,8 +377,8 @@ p { margin: 0; }
 .venue .btn { justify-self: start; margin-top: 6px; }
 
 /* RSVP: tree photo fills the right side, the card overlaps its left edge */
-.rsvp { position: relative; isolation: isolate; padding-block: clamp(80px, 10vw, 140px); }
-.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--sage-light); }
+.rsvp { position: relative; isolation: isolate; padding-block: clamp(110px, 12vw, 160px) clamp(80px, 10vw, 140px); background: var(--moss) url("images/velvet.jpg"); }
+.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--moss); }
 .rsvp-bg picture { display: block; position: sticky; top: 0; height: 100vh; }
 .rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 40%; }
 .rsvp-inner { position: relative; margin-left: clamp(0px, 5vw, 96px); }
@@ -386,10 +399,10 @@ form { display: grid; gap: 30px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
 legend, .label { padding: 0; font-family: var(--display); font-size: 23px; font-weight: 500; line-height: 1.3; }
 legend { margin-bottom: 12px; }
-.hint { font-family: var(--ui); font-size: 14px; color: var(--ink-soft); margin: -6px 0 0; }
+.hint { font-family: var(--type); font-size: 14px; color: var(--ink-soft); margin: -6px 0 0; }
 input[type="text"], select, textarea {
   width: 100%;
-  font: 400 16px/1.5 var(--ui);
+  font: 400 17px/1.5 var(--display);
   color: var(--ink);
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid var(--line);
@@ -409,7 +422,7 @@ select {
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span { display: inline-block; padding: 11px 20px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.65); font: 400 15px/1.3 var(--ui); transition: background 0.25s ease, border-color 0.25s ease; }
+.chip span { display: inline-block; padding: 11px 20px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.65); font: 400 15px/1.3 var(--type); transition: background 0.25s ease, border-color 0.25s ease; }
 .chip input:checked + span { background: var(--sage-light); border-color: var(--sage-deep); }
 .chip:hover span { border-color: var(--sage-deep); }
 .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.65); justify-self: start; }
@@ -420,21 +433,21 @@ select {
 .guest { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
 .guest-no { font-style: italic; font-size: 21px; color: var(--sage-deep); }
 .attending-only { display: grid; gap: 30px; }
-.error { color: #9a4d45; font: 400 15px/1.4 var(--ui); }
+.error { color: #9a4d45; font: 400 15px/1.4 var(--type); }
 .form-foot { display: grid; justify-items: center; gap: 14px; padding-top: 6px; }
-.link-btn { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--sage); padding: 4px 0; color: var(--ink); font: 500 13px/1 var(--ui); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+.link-btn { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--ink-soft); padding: 4px 0; color: var(--ink); font: 400 14px/1 var(--type); letter-spacing: 0.06em; cursor: pointer; }
 .done { display: grid; justify-items: center; gap: 14px; text-align: center; padding-block: 20px; }
 .done h2 { font-family: var(--script); font-size: clamp(42px, 6vw, 54px); padding-inline: 0.2em; }
 .done p { max-width: 42ch; color: var(--ink-soft); }
 .summary { width: 100%; margin: 12px 0 10px; text-align: left; border-top: 1px solid var(--line); }
 .summary div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
-.summary dt { padding-top: 5px; font: 500 11px/1.4 var(--ui); letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-deep); }
+.summary dt { padding-top: 5px; font: 400 13px/1.4 var(--type); letter-spacing: 0.06em; color: var(--ink-soft); }
 .summary dd { margin: 0; font-size: 20px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* Questions */
-.faq { background: var(--sage) url("images/paper-grain.jpg"); background-blend-mode: multiply; color: var(--lace); }
-.faq .section-title .caps { color: var(--lace); font-size: clamp(22px, 3.4vw, 30px); letter-spacing: 0.2em; font-weight: 400; }
-.faq .section-title .script { color: var(--lace); }
+.faq { background: var(--moss) url("images/velvet.jpg"); color: var(--ivory); }
+.faq .section-title .caps { color: var(--ivory); opacity: 0.8; }
+.faq .section-title .script { color: var(--ivory); }
 .faq-list { max-width: 720px; margin: 0 auto; text-align: left; border-top: 1px solid rgba(248, 244, 234, 0.4); }
 .faq details { border-bottom: 1px solid rgba(248, 244, 234, 0.4); }
 .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding-block: 18px; font-size: 23px; font-weight: 500; }
@@ -456,7 +469,15 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .side { width: 9vw; opacity: 0.5; -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); }
+  .press { width: 104px; }
+  .press.tl, .press.tr { top: -30px; }
+  .press.bl, .press.br { bottom: -34px; }
+  .section.paper { padding-block: 130px; }
+  footer.paper { padding-block: 120px calc(120px + env(safe-area-inset-bottom, 0px)); }
+  .press.mr, .press.ml { display: none; }
+  .lace-edge { height: 42px; }
+  .lace-edge.up { top: -41px; }
+  .lace-edge.down { bottom: -41px; }
   .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
   .polaroid { padding: 7px 7px 0; }
   .polaroid figcaption { font-size: 24px; padding-block: 4px 6px; }
@@ -651,9 +672,9 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
   </section>
 
-  <section class="section wrap" id="story" data-bar="#efeadf">
-    <div class="side left" aria-hidden="true"></div>
-    <div class="side right" aria-hidden="true"></div>
+  <section class="section paper wrap" id="story" data-bar="#efeadf">
+    <div class="flowers" aria-hidden="true"><img class="press tr" src="images/botanical.webp" alt="" loading="lazy"><img class="press bl" src="images/botanical.webp" alt="" loading="lazy"></div>
+    <div class="lace-edge down" aria-hidden="true"></div>
     <div class="section-title">
       <h2 class="script">Történetünk</h2>
       <p class="caps">tíz év, tíz pillanat</p>
@@ -675,9 +696,12 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
   </section>
 
-  <section class="section wrap" id="info" data-bar="#efeadf">
-    <div class="side left" aria-hidden="true"></div>
-    <div class="side right" aria-hidden="true"></div>
+  <div class="velvet-gap" data-bar="#393f2c"></div>
+
+  <section class="section paper wrap" id="info" data-bar="#efeadf">
+    <div class="flowers" aria-hidden="true"><img class="press tl" src="images/botanical.webp" alt="" loading="lazy"><img class="press mr" src="images/botanical.webp" alt="" loading="lazy"><img class="press ml" src="images/botanical.webp" alt="" loading="lazy"><img class="press br" src="images/botanical.webp" alt="" loading="lazy"></div>
+    <div class="lace-edge up" aria-hidden="true"></div>
+    <div class="lace-edge down" aria-hidden="true"></div>
     <div class="info-block">
       <div class="section-title">
         <h2 class="script">Időpont és helyszín</h2>
@@ -718,7 +742,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
       <div class="map-grid">
         <iframe class="map-frame" title="Kunsági Major a térképen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076&amp;output=embed"></iframe>
         <div class="venue">
-          <p class="caps">a helyszín</p>
+          <p class="typed">a helyszín</p>
           <h3>Kunsági Major</h3>
           <p>6041 Kerekegyháza, Kunpuszta 76.<br>Budapesttől kb. 80 km-re, Kecskeméttől 25 km-re, a Kiskunsági Nemzeti Park szomszédságában.</p>
           <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076" target="_blank" rel="noopener">Útvonaltervezés</a>
@@ -752,8 +776,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
   </section>
 
-  <section class="rsvp wrap" id="rsvp" data-bar="#efeadf">
-    <div class="side left" aria-hidden="true"></div>
+  <section class="rsvp wrap" id="rsvp" data-bar="#393f2c">
     <div class="rsvp-bg" aria-hidden="true">
       <picture>
         <source media="(max-width: 760px)" srcset="images/trees-mobile.jpg">
@@ -765,7 +788,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     <div class="card">
       <div id="form-view">
         <div class="card-head">
-          <div class="lace-trim" aria-hidden="true"></div>
+          <img class="sprig-press" src="images/botanical.webp" alt="">
           <h2>Visszajelzés</h2>
           <p>Családonként egy kitöltés elég.</p>
         </div>
@@ -830,7 +853,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
       </div>
 
       <div class="done" id="done-view" hidden>
-        <div class="lace-trim" aria-hidden="true"></div>
+        <img class="sprig-press" src="images/botanical.webp" alt="">
         <h2 id="done-title"></h2>
         <p id="done-text"></p>
         <dl class="summary" id="summary"></dl>
@@ -840,10 +863,9 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
   </section>
 
-  <section class="section faq wrap" id="faq" data-bar="#7a8663">
+  <section class="section faq wrap" id="faq" data-bar="#393f2c">
     <div class="section-title">
-      <h2 class="caps">Kérdések</h2>
-      <p class="script">és válaszok</p>
+      <h2 class="script">Kérdések és válaszok</h2>
     </div>
     <div class="faq-list">
       <details>
@@ -870,12 +892,11 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 </main>
 
-<footer class="wrap" data-bar="#efeadf">
-  <div class="side left" aria-hidden="true"></div>
-  <div class="side right" aria-hidden="true"></div>
-  <div class="lace-trim" aria-hidden="true"></div>
+<footer class="paper wrap" data-bar="#efeadf">
+  <div class="flowers" aria-hidden="true"><img class="press tl" src="images/botanical.webp" alt="" loading="lazy"><img class="press br" src="images/botanical.webp" alt="" loading="lazy"></div>
+  <div class="lace-edge up" aria-hidden="true"></div>
   <span class="names">Hanna &amp; Balázs</span>
-  <p class="caps">2027. augusztus 28. · Kunsági Major</p>
+  <p class="typed">2027. augusztus 28. · Kunsági Major</p>
 </footer>
 
 <script>
