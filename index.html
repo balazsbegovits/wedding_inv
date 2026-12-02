@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hanna & Balázs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" as="image" href="images/intro.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
@@ -29,6 +30,7 @@
 }
 
 * { box-sizing: border-box; }
+html { touch-action: manipulation; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
@@ -86,8 +88,8 @@ h1, h2 { font-family: var(--display); font-weight: 300; font-style: italic; line
 }
 .splash-top, .splash-bottom { display: grid; justify-items: center; gap: 14px; }
 @media (min-aspect-ratio: 1 / 1) {
-  .splash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .splash img { grid-column: 2; grid-row: 1; object-position: 50% 62%; }
+  .splash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .splash img { grid-column: 2; grid-row: 1; min-height: 0; object-position: 50% 75%; }
   .splash-veil { position: static; grid-column: 1; grid-row: 1; justify-content: center; gap: 28px; background: var(--veil); }
 }
 .splash .names { font-size: clamp(56px, 13vw, 104px); color: var(--ink); }
@@ -127,7 +129,7 @@ h1, h2 { font-family: var(--display); font-weight: 300; font-style: italic; line
   overflow: hidden;
   background: var(--sage);
 }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 40%; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
 .intro-text { display: grid; gap: 22px; min-width: 0; }
 .intro-text h1 { font-size: clamp(40px, 6vw, 68px); }
 .intro-text p { margin: 0; max-width: 46ch; color: var(--ink-soft); }
@@ -145,13 +147,15 @@ h1, h2 { font-family: var(--display); font-weight: 300; font-style: italic; line
 .scroll-cue { justify-self: start; color: var(--ink); text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid var(--rose-deep); padding-bottom: 4px; }
 
 /* RSVP: tree photo fills the right side, the card overlaps its left edge */
-.rsvp { position: relative; padding-block: clamp(80px, 10vw, 140px); overflow: hidden; }
-.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; }
+.rsvp { position: relative; padding-block: clamp(80px, 10vw, 140px); }
+.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--sage); }
+.rsvp-bg picture { display: block; position: sticky; top: 0; height: 100vh; }
 .rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 40%; }
 @media (max-width: 760px) {
   .rsvp { padding-top: 0; }
   .rsvp-bg { position: relative; left: auto; height: 520px; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
-  .rsvp-bg img { object-position: 71% 30%; }
+  .rsvp-bg picture { position: static; height: 100%; }
+  .rsvp-bg img { object-position: 50% 50%; }
   .card { position: relative; margin-top: -110px; }
 }
 .rsvp-bg::after {
@@ -216,7 +220,7 @@ select {
 .chip:hover span { border-color: var(--rose-deep); }
 
 .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.6); justify-self: start; }
-.stepper button { width: 46px; height: 46px; border: 0; background: none; color: var(--ink); font-size: 22px; cursor: pointer; border-radius: 999px; }
+.stepper button { -webkit-tap-highlight-color: transparent; user-select: none; width: 46px; height: 46px; border: 0; background: none; color: var(--ink); font-size: 22px; cursor: pointer; border-radius: 999px; }
 .stepper button:disabled { color: #b8bcc6; cursor: default; }
 .stepper output { min-width: 32px; text-align: center; font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; }
 
@@ -271,7 +275,7 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
 </svg>
 
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-names">
-  <img src="images/intro.jpg" alt="Hanna és Balázs a rózsaszín kastély erkélyén">
+  <img src="images/intro.jpg" fetchpriority="high" alt="Hanna és Balázs a rózsaszín kastély erkélyén">
   <div class="splash-veil">
     <div class="splash-top">
       <span class="eyebrow">Meghívó</span>
@@ -307,7 +311,10 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
 
   <section class="rsvp wrap" id="rsvp">
     <div class="rsvp-bg" aria-hidden="true">
-      <img src="images/trees.jpg" alt="" loading="lazy">
+      <picture>
+        <source media="(max-width: 760px)" srcset="images/trees-mobile.jpg">
+        <img src="images/trees.jpg" alt="" decoding="async">
+      </picture>
     </div>
 
     <div class="rsvp-inner">
