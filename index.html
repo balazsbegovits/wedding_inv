@@ -4,196 +4,258 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hanna & Balázs</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preload" as="image" href="images/intro.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="images/painting.jpg">
 <style>
-/* Layout: full-photo welcome card, then an arched balcony portrait beside the invitation text, then the RSVP card floating over the tree photo. */
+/* Layout: full-screen sage envelope cover, painted hero with a lace oval, ivory paper sections, a sage details band, RSVP over the tree photo, sage questions. */
 :root {
-  --paper: #f3f4ee;
-  --card: rgba(251, 250, 246, 0.88);
-  --veil: #f7f6f1;
-  --ink: #2c3550;
-  --ink-soft: #5f6679;
-  --rose: #ecccc9;
-  --rose-deep: #c4888a;
-  --sage: #c3d0b6;
-  --sage-deep: #7d936e;
-  --sky: #cbd8e8;
-  --line: rgba(44, 53, 80, 0.16);
-  --display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --paper: #f3efe4;
+  --paper-deep: #e8e2d2;
+  --card: rgba(250, 247, 240, 0.93);
+  --ink: #393a31;
+  --ink-soft: #66665a;
+  --sage: #8a9670;
+  --sage-deep: #5c6847;
+  --sage-light: #d3d8c2;
+  --lace: #fbf8f0;
+  --line: rgba(57, 58, 49, 0.16);
+  --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
-  --body: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --ui: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-html { touch-action: manipulation; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { touch-action: manipulation; scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--body);
-  font-weight: 300;
-  font-size: 17px;
-  line-height: 1.65;
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 body.locked { overflow: hidden; }
 img { max-width: 100%; display: block; }
-h1, h2 { font-family: var(--display); font-weight: 300; font-style: italic; line-height: 1.1; margin: 0; text-wrap: balance; }
-.eyebrow {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--sage-deep);
-}
-.names { font-family: var(--script); font-weight: 400; line-height: 1; }
-.sprig { width: 120px; height: 40px; color: var(--sage-deep); }
+h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
 .wrap {
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
+.names, .script { font-family: var(--script); font-weight: 400; line-height: 1.05; }
+.caps { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; }
+.section { padding-block: clamp(72px, 12vw, 128px); text-align: center; }
+.section-title { display: grid; justify-items: center; gap: 10px; margin-bottom: clamp(36px, 6vw, 56px); }
+.section-title .script { font-size: clamp(46px, 8vw, 68px); }
+.section-title .caps { color: var(--ink-soft); }
+.prose { max-width: 34em; margin: 0 auto; display: grid; gap: 16px; color: var(--ink-soft); }
+.sprig { width: 120px; height: 40px; color: var(--sage); }
+.icon { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Welcome card */
-.splash {
+/* Cover: the whole screen is a sage envelope; the lace-edged flap is drawn to the screen size by script */
+.cover {
+  --tip: 56%;
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: var(--veil);
-  transition: opacity 0.9s ease, transform 1.2s ease, visibility 0s linear 1.2s;
-}
-.splash.gone { opacity: 0; transform: scale(1.04); visibility: hidden; }
-.splash img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.splash-veil {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--lace);
   text-align: center;
-  padding-top: calc(40px + env(safe-area-inset-top, 0px));
-  padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: radial-gradient(ellipse at 50% 85%, #95a07c 0%, #84906a 55%, #75815d 100%);
+  perspective: 1600px;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+.cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.cover-folds { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-flap { position: absolute; top: 0; left: 0; transform-origin: top; transition: transform 0.9s ease-in-out; filter: drop-shadow(0 8px 12px rgba(40, 46, 30, 0.28)); }
+.cover.open .cover-flap { transform: rotateX(180deg); }
+.cover-text {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--tip) * 0.42);
+  width: min(90vw, 640px);
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transition: opacity 0.4s ease;
+}
+.cover-text .caps { font-size: clamp(12px, 1.6vw, 15px); opacity: 0.9; }
+.cover-text .names { font-size: clamp(54px, 10vw, 104px); }
+.seal {
+  position: absolute;
+  left: 50%;
+  top: var(--tip);
+  width: clamp(92px, 16vmin, 150px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 5px 6px rgba(40, 46, 30, 0.35));
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seal svg { display: block; width: 100%; height: 100%; }
+.cover:hover .seal { transform: translate(-50%, -50%) scale(1.04); }
+.seal:focus-visible { outline: 2px solid var(--lace); outline-offset: 6px; border-radius: 50%; }
+.cover-hint { position: absolute; left: 0; right: 0; bottom: calc(10% + env(safe-area-inset-bottom, 0px)); font-family: var(--ui); font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.8; transition: opacity 0.4s ease; }
+.cover.opening .cover-text, .cover.opening .cover-hint { opacity: 0; }
+@media (max-aspect-ratio: 3 / 4) {
+  .cover-text { top: calc(var(--tip) * 0.4); width: 60vw; gap: 8px; }
+  .cover-text .caps { font-size: 11px; letter-spacing: 0.2em; }
+  .cover-text .names { font-size: clamp(40px, 12.5vw, 58px); }
+}
+.cover.opening .seal { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+
+/* Painted hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-block: 72px;
+  text-align: center;
+  color: var(--lace);
   background:
-    linear-gradient(to bottom, rgba(247, 246, 241, 0.95) 0%, rgba(247, 246, 241, 0.7) 20%, rgba(247, 246, 241, 0) 36%),
-    linear-gradient(to top, rgba(247, 246, 241, 0.97) 0%, rgba(247, 246, 241, 0.8) 18%, rgba(247, 246, 241, 0) 32%);
+    linear-gradient(rgba(42, 47, 34, 0.5), rgba(42, 47, 34, 0.62)),
+    url("images/painting.jpg") center / cover;
 }
-.splash-top, .splash-bottom { display: grid; justify-items: center; gap: 14px; }
-@media (min-aspect-ratio: 1 / 1) {
-  .splash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-  .splash img { grid-column: 2; grid-row: 1; min-height: 0; object-position: 50% 75%; }
-  .splash-veil { position: static; grid-column: 1; grid-row: 1; justify-content: center; gap: 28px; background: var(--veil); }
+.hero-inner { display: grid; justify-items: center; gap: 18px; }
+.lace-oval { position: relative; width: clamp(200px, 30vw, 280px); aspect-ratio: 300 / 380; display: grid; place-items: center; }
+.lace-oval > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lace-oval .names { position: relative; font-size: clamp(54px, 8vw, 76px); }
+.hero .caps { font-size: clamp(13px, 1.8vw, 16px); }
+.hero-date { font-size: clamp(34px, 5vw, 48px); font-weight: 300; letter-spacing: 0.04em; }
+.hero-cue { margin-top: 18px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lace); text-decoration: none; opacity: 0.85; }
+
+/* Join us */
+.oval-photo { position: relative; width: clamp(220px, 34vw, 300px); aspect-ratio: 300 / 380; margin: 0 auto clamp(32px, 5vw, 48px); }
+.oval-photo img { position: absolute; inset: 7.5% 9%; width: 82%; height: 85%; object-fit: cover; clip-path: ellipse(50% 50%); }
+.oval-photo > svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--lace); filter: drop-shadow(0 1px 1.5px rgba(57, 58, 49, 0.35)); }
+.signature { margin-top: 28px; font-size: clamp(40px, 6vw, 54px); color: var(--ink); }
+
+/* Countdown band */
+.countdown {
+  padding-block: clamp(80px, 14vw, 150px);
+  background:
+    linear-gradient(rgba(243, 239, 228, 0.35), rgba(243, 239, 228, 0.35)),
+    url("images/painting.jpg") center 70% / cover;
 }
-.splash .names { font-size: clamp(56px, 13vw, 104px); color: var(--ink); }
-.splash p { margin: 0; max-width: 30ch; color: var(--ink-soft); }
+.countdown-card { max-width: 720px; margin: 0 auto; padding: clamp(28px, 5vw, 44px) 20px; background: var(--card); text-align: center; box-shadow: 0 20px 60px -30px rgba(42, 47, 34, 0.5); }
+.timer { display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 2.5vw, 22px); font-variant-numeric: tabular-nums; }
+.timer div { display: grid; gap: 4px; min-width: 2.2em; }
+.timer strong { font-weight: 300; font-size: clamp(40px, 8vw, 68px); line-height: 1; }
+.timer span { font-family: var(--ui); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+.timer i { font-style: normal; font-size: clamp(34px, 6vw, 56px); line-height: 1; color: var(--ink-soft); }
+.countdown-card p { margin-top: 14px; font-style: italic; color: var(--ink-soft); }
+
+/* Story */
+.polaroids { position: relative; width: min(100%, 560px); height: clamp(380px, 70vw, 500px); margin: 0 auto clamp(36px, 6vw, 56px); }
+.polaroid { position: absolute; margin: 0; padding: 12px 12px 0; background: #fdfbf6; box-shadow: 0 14px 30px -14px rgba(42, 47, 34, 0.45); }
+.polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { padding-block: 10px 14px; font-family: var(--script); font-size: 28px; line-height: 1; }
+.polaroid.one { left: 0; top: 0; width: 64%; transform: rotate(-4deg); z-index: 1; }
+.polaroid.two { right: 0; bottom: 0; width: 46%; transform: rotate(5deg); z-index: 2; }
+.polaroid.two img { aspect-ratio: 4 / 5; }
+
+/* Details band */
+.details-band { background: var(--sage); color: var(--lace); }
+.details-band .section-title .caps { color: var(--lace); font-size: clamp(22px, 3.4vw, 30px); letter-spacing: 0.2em; font-weight: 400; }
+.details-band .section-title .script { color: var(--lace); }
+.env-photo { position: relative; width: min(84vw, 380px); aspect-ratio: 4 / 4.6; margin: 0 auto 36px; }
+.env-photo .back { position: absolute; inset: 22% 0 0; background: var(--paper-deep); }
+.env-photo img { position: absolute; left: 9%; right: 9%; top: 0; width: 82%; height: 78%; object-fit: cover; border: 8px solid #fdfbf6; box-shadow: 0 6px 16px rgba(40, 46, 30, 0.25); }
+.env-photo .front { position: absolute; inset: 22% 0 0; background: var(--paper); clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%); filter: drop-shadow(0 -2px 2px rgba(0, 0, 0, 0.12)); }
+.env-photo .mini-seal { position: absolute; left: 50%; top: 66%; width: 18%; transform: translate(-50%, -50%); }
+.details-band .prose { color: var(--lace); opacity: 0.92; }
+
+/* Info blocks on paper */
+.info-block + .info-block { margin-top: clamp(72px, 11vw, 112px); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 860px; margin: 0 auto; }
+.fact { display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.fact .icon { color: var(--sage-deep); }
+.fact h3 { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
+.fact p { color: var(--ink-soft); line-height: 1.45; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 30px 0 26px; }
+.swatch { display: grid; justify-items: center; gap: 8px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.12em; color: var(--ink-soft); }
+.swatch i { width: 54px; height: 54px; box-shadow: inset 0 0 0 1px rgba(57, 58, 49, 0.1); }
+.wink { margin-top: 22px; font-style: italic; }
+.map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: 0 auto; align-items: center; text-align: left; }
+.map-frame { width: 100%; aspect-ratio: 4 / 3; border: 0; filter: grayscale(0.5) sepia(0.15); box-shadow: 0 14px 30px -18px rgba(42, 47, 34, 0.5); background: var(--paper-deep); }
+.venue { display: grid; gap: 12px; min-width: 0; }
+.venue h3 { font-size: clamp(30px, 4vw, 40px); font-weight: 400; }
+.venue p { color: var(--ink-soft); }
+.practical { list-style: none; margin: clamp(40px, 6vw, 56px) auto 0; padding: 0; max-width: 960px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 32px; text-align: left; }
+.practical li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.practical .icon { width: 36px; height: 36px; color: var(--sage-deep); }
+.practical strong { display: block; font-weight: 600; }
+.practical span { color: var(--ink-soft); line-height: 1.45; }
+.program { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px clamp(18px, 4vw, 44px); margin: 8px auto 30px; max-width: 760px; }
+.program div { display: grid; justify-items: center; gap: 8px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.program .icon { color: var(--sage-deep); }
+.program-line { width: min(100%, 520px); height: 1px; margin: 0 auto 24px; background: repeating-linear-gradient(90deg, var(--sage) 0 6px, transparent 6px 12px); }
+
 .btn {
   appearance: none;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #fbfaf6;
-  font: 500 13px/1 var(--body);
+  display: inline-block;
+  border: 1px solid var(--sage-deep);
+  background: var(--sage-deep);
+  color: var(--lace);
+  font: 500 13px/1 var(--ui);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 17px 30px;
+  text-decoration: none;
+  padding: 16px 28px;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }
-.btn:hover { background: transparent; color: var(--ink); }
-.btn:focus-visible, .chip input:focus-visible + span, .stepper button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--rose-deep);
-  outline-offset: 3px;
-}
-
-/* Invitation */
-.intro { padding-block: clamp(56px, 10vw, 120px); }
-.intro-grid {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(32px, 7vw, 96px);
-  align-items: center;
-}
-.portrait {
-  aspect-ratio: 4 / 5;
-  max-width: 100%;
-  overflow: hidden;
-  background: var(--sage);
-}
-.portrait img { width: 100%; height: 100%; object-fit: cover; }
-.intro-text { display: grid; gap: 22px; min-width: 0; }
-.intro-text h1 { font-size: clamp(40px, 6vw, 68px); }
-.intro-text p { margin: 0; max-width: 46ch; color: var(--ink-soft); }
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 8px 0 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.facts div { min-width: 0; }
-.facts dt { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-deep); }
-.facts dd { margin: 4px 0 0; font-family: var(--display); font-size: 21px; line-height: 1.3; }
-.scroll-cue { justify-self: start; color: var(--ink); text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid var(--rose-deep); padding-bottom: 4px; }
+.btn:hover { background: transparent; color: var(--sage-deep); }
+.venue .btn { justify-self: start; margin-top: 6px; }
 
 /* RSVP: tree photo fills the right side, the card overlaps its left edge */
 .rsvp { position: relative; padding-block: clamp(80px, 10vw, 140px); }
-.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--sage); }
+.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--sage-light); }
 .rsvp-bg picture { display: block; position: sticky; top: 0; height: 100vh; }
 .rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 40%; }
-@media (max-width: 760px) {
-  .rsvp { padding-top: 0; }
-  .rsvp-bg { position: relative; left: auto; height: 520px; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
-  .rsvp-bg picture { position: static; height: 100%; }
-  .rsvp-bg img { object-position: 50% 50%; }
-  .card { position: relative; margin-top: -110px; }
-}
-.rsvp-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(243, 244, 238, 0.15), rgba(203, 216, 232, 0.25) 50%, rgba(243, 244, 238, 0.55));
-}
+.rsvp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243, 239, 228, 0.1), rgba(243, 239, 228, 0.45)); }
 .rsvp-inner { position: relative; margin-left: clamp(0px, 5vw, 96px); }
 .card {
   max-width: 600px;
   background: var(--card);
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
-  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 4px;
   padding: clamp(28px, 6vw, 56px);
-  box-shadow: 0 30px 80px -40px rgba(44, 53, 80, 0.45);
+  box-shadow: 0 30px 80px -40px rgba(42, 47, 34, 0.5);
 }
-.card-head { display: grid; justify-items: center; gap: 10px; text-align: center; margin-bottom: 34px; }
-.card-head h2 { font-size: clamp(38px, 6vw, 52px); }
-.card-head p { margin: 0; color: var(--ink-soft); }
+.card-head { display: grid; justify-items: center; gap: 8px; text-align: center; margin-bottom: 34px; }
+.card-head h2 { font-family: var(--script); font-size: clamp(48px, 7vw, 62px); }
+.card-head p { color: var(--ink-soft); }
 
 form { display: grid; gap: 30px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
-legend, .label { padding: 0; font-family: var(--display); font-size: 22px; font-weight: 500; line-height: 1.3; }
+legend, .label { padding: 0; font-family: var(--display); font-size: 23px; font-weight: 500; line-height: 1.3; }
 legend { margin-bottom: 12px; }
-.hint { font-size: 14px; color: var(--ink-soft); margin: -6px 0 0; }
+.hint { font-family: var(--ui); font-size: 14px; color: var(--ink-soft); margin: -6px 0 0; }
 input[type="text"], select, textarea {
   width: 100%;
-  font: 400 16px/1.5 var(--body);
+  font: 400 16px/1.5 var(--ui);
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 2px;
   padding: 12px 14px;
 }
-input::placeholder, textarea::placeholder { color: #9aa0ae; }
+input::placeholder, textarea::placeholder { color: #9d9b8c; }
 textarea { min-height: 96px; resize: vertical; }
 select {
   appearance: none;
@@ -203,54 +265,62 @@ select {
   background-repeat: no-repeat;
   padding-right: 40px;
 }
-
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.chip span {
-  display: inline-block;
-  padding: 11px 20px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  font-size: 15px;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-.chip input:checked + span { background: var(--rose); border-color: var(--rose-deep); font-weight: 400; }
-.chip:hover span { border-color: var(--rose-deep); }
-
-.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.6); justify-self: start; }
+.chip span { display: inline-block; padding: 11px 20px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.65); font: 400 15px/1.3 var(--ui); transition: background 0.25s ease, border-color 0.25s ease; }
+.chip input:checked + span { background: var(--sage-light); border-color: var(--sage-deep); }
+.chip:hover span { border-color: var(--sage-deep); }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.65); justify-self: start; }
 .stepper button { -webkit-tap-highlight-color: transparent; user-select: none; width: 46px; height: 46px; border: 0; background: none; color: var(--ink); font-size: 22px; cursor: pointer; border-radius: 999px; }
-.stepper button:disabled { color: #b8bcc6; cursor: default; }
-.stepper output { min-width: 32px; text-align: center; font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; }
-
+.stepper button:disabled { color: #bdbbae; cursor: default; }
+.stepper output { min-width: 32px; text-align: center; font-size: 26px; font-variant-numeric: tabular-nums; }
 .guests { display: grid; gap: 10px; }
 .guest { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
-.guest-no { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--sage-deep); }
-
+.guest-no { font-style: italic; font-size: 21px; color: var(--sage-deep); }
 .attending-only { display: grid; gap: 30px; }
-.error { margin: 0; color: #a2575a; font-size: 15px; }
+.error { color: #9a4d45; font: 400 15px/1.4 var(--ui); }
 .form-foot { display: grid; justify-items: center; gap: 14px; padding-top: 6px; }
-
+.link-btn { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--sage); padding: 4px 0; color: var(--ink); font: 500 13px/1 var(--ui); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
 .done { display: grid; justify-items: center; gap: 14px; text-align: center; padding-block: 20px; }
-.done h2 { font-size: clamp(36px, 6vw, 48px); }
-.done p { margin: 0; max-width: 42ch; color: var(--ink-soft); }
+.done h2 { font-family: var(--script); font-size: clamp(42px, 6vw, 54px); }
+.done p { max-width: 42ch; color: var(--ink-soft); }
 .summary { width: 100%; margin: 12px 0 10px; text-align: left; border-top: 1px solid var(--line); }
 .summary div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
-.summary dt { padding-top: 5px; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-deep); }
-.summary dd { margin: 0; font-family: var(--display); font-size: 19px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
-.link-btn { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--rose-deep); padding: 4px 0; color: var(--ink); font: 500 13px/1 var(--body); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+.summary dt { padding-top: 5px; font: 500 11px/1.4 var(--ui); letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-deep); }
+.summary dd { margin: 0; font-size: 20px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
 
-footer { padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 8px; text-align: center; }
-footer .names { font-size: 46px; }
-footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+/* Questions */
+.faq { background: var(--sage); color: var(--lace); }
+.faq .section-title .caps { color: var(--lace); font-size: clamp(22px, 3.4vw, 30px); letter-spacing: 0.2em; font-weight: 400; }
+.faq .section-title .script { color: var(--lace); }
+.faq-list { max-width: 720px; margin: 0 auto; text-align: left; border-top: 1px solid rgba(251, 248, 240, 0.4); }
+.faq details { border-bottom: 1px solid rgba(251, 248, 240, 0.4); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding-block: 18px; font-size: 23px; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 300; font-size: 28px; line-height: 1; transition: transform 0.3s ease; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 20px; opacity: 0.92; }
+
+footer { padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 10px; text-align: center; }
+footer .names { font-size: 52px; }
+footer .caps { font-size: 13px; color: var(--ink-soft); }
+
+.btn:focus-visible, .chip input:focus-visible + span, .stepper button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, .link-btn:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 3px;
+}
 
 @media (max-width: 760px) {
-  .intro-grid { grid-template-columns: minmax(0, 1fr); }
-  .portrait { max-width: 360px; width: 100%; margin: 0 auto; }
-  .facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .facts dd { margin: 0; text-align: right; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .map-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .venue .btn { justify-self: center; }
+  .rsvp { padding-top: 0; }
+  .rsvp-bg { position: relative; left: auto; height: 520px; margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); }
+  .rsvp-bg picture { position: static; height: 100%; }
+  .rsvp-bg img { object-position: 50% 50%; }
+  .rsvp-inner { margin-left: 0; }
+  .card { position: relative; margin-top: -110px; }
   .guest { grid-template-columns: 22px minmax(0, 1fr); }
   .guest select { grid-column: 2; }
   .summary div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -258,7 +328,7 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .splash, .btn, .chip span { transition: none; }
+  .cover, .cover-flap, .seal, .btn, .chip span { transition: none; }
 }
 </style>
 </head>
@@ -277,39 +347,201 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
       <circle cx="114" cy="18" r="2"/>
     </g>
   </symbol>
+  <symbol id="lace-oval" viewBox="0 0 300 380">
+    <path fill="currentColor" fill-rule="evenodd" d="M280.0 190.0 A8.8 8.8 0 0 1 279.4 206.7 A8.7 8.7 0 0 1 277.5 223.2 A8.7 8.7 0 0 1 274.4 239.3 A8.5 8.5 0 0 1 270.1 255.1 A8.4 8.4 0 0 1 264.6 270.1 A8.3 8.3 0 0 1 258.1 284.4 A8.1 8.1 0 0 1 250.5 297.8 A7.9 7.9 0 0 1 241.9 310.2 A7.7 7.7 0 0 1 232.5 321.4 A7.5 7.5 0 0 1 222.2 331.3 A7.3 7.3 0 0 1 211.3 339.9 A7.1 7.1 0 0 1 199.7 347.1 A7.0 7.0 0 0 1 187.7 352.7 A6.8 6.8 0 0 1 175.4 356.7 A6.7 6.7 0 0 1 162.7 359.2 A6.7 6.7 0 0 1 150.0 360.0 A6.7 6.7 0 0 1 137.3 359.2 A6.7 6.7 0 0 1 124.6 356.7 A6.8 6.8 0 0 1 112.3 352.7 A7.0 7.0 0 0 1 100.3 347.1 A7.1 7.1 0 0 1 88.7 339.9 A7.3 7.3 0 0 1 77.8 331.3 A7.5 7.5 0 0 1 67.5 321.4 A7.7 7.7 0 0 1 58.1 310.2 A7.9 7.9 0 0 1 49.5 297.8 A8.1 8.1 0 0 1 41.9 284.4 A8.3 8.3 0 0 1 35.4 270.1 A8.4 8.4 0 0 1 29.9 255.1 A8.5 8.5 0 0 1 25.6 239.3 A8.7 8.7 0 0 1 22.5 223.2 A8.7 8.7 0 0 1 20.6 206.7 A8.8 8.8 0 0 1 20.0 190.0 A8.8 8.8 0 0 1 20.6 173.3 A8.7 8.7 0 0 1 22.5 156.8 A8.7 8.7 0 0 1 25.6 140.7 A8.5 8.5 0 0 1 29.9 124.9 A8.4 8.4 0 0 1 35.4 109.9 A8.3 8.3 0 0 1 41.9 95.6 A8.1 8.1 0 0 1 49.5 82.2 A7.9 7.9 0 0 1 58.1 69.8 A7.7 7.7 0 0 1 67.5 58.6 A7.5 7.5 0 0 1 77.8 48.7 A7.3 7.3 0 0 1 88.7 40.1 A7.1 7.1 0 0 1 100.3 32.9 A7.0 7.0 0 0 1 112.3 27.3 A6.8 6.8 0 0 1 124.6 23.3 A6.7 6.7 0 0 1 137.3 20.8 A6.7 6.7 0 0 1 150.0 20.0 A6.7 6.7 0 0 1 162.7 20.8 A6.7 6.7 0 0 1 175.4 23.3 A6.8 6.8 0 0 1 187.7 27.3 A7.0 7.0 0 0 1 199.7 32.9 A7.1 7.1 0 0 1 211.3 40.1 A7.3 7.3 0 0 1 222.2 48.7 A7.5 7.5 0 0 1 232.5 58.6 A7.7 7.7 0 0 1 241.9 69.8 A7.9 7.9 0 0 1 250.5 82.2 A8.1 8.1 0 0 1 258.1 95.6 A8.3 8.3 0 0 1 264.6 109.9 A8.4 8.4 0 0 1 270.1 124.9 A8.5 8.5 0 0 1 274.4 140.7 A8.7 8.7 0 0 1 277.5 156.8 A8.7 8.7 0 0 1 279.4 173.3 A8.8 8.8 0 0 1 280.0 190.0Z M266 190 A116 156 0 1 0 34 190 A116 156 0 1 0 266 190Z M275.2 198.0 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M274.0 213.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M271.6 229.6 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M268.1 244.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M263.5 259.7 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M257.8 273.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M251.1 287.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M243.4 299.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M234.9 310.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M225.6 320.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M215.5 329.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M204.9 337.4 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M193.7 343.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M182.2 348.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M170.3 351.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M158.3 352.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M146.3 352.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M134.3 351.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M122.4 348.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M110.9 343.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M99.7 337.4 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M89.1 329.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M79.0 320.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M69.7 310.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M61.2 299.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M53.5 287.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M46.8 273.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M41.1 259.7 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M36.5 244.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M33.0 229.6 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M30.6 213.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M29.4 198.0 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M29.4 182.0 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M30.6 166.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M33.0 150.4 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M36.5 135.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M41.1 120.3 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M46.8 106.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M53.5 92.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M61.2 80.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M69.7 69.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M79.0 59.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M89.1 50.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M99.7 42.6 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M110.9 36.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M122.4 31.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M134.3 28.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M146.3 27.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M158.3 27.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M170.3 28.8 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M182.2 31.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M193.7 36.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M204.9 42.6 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M215.5 50.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M225.6 59.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M234.9 69.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M243.4 80.5 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M251.1 92.9 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M257.8 106.2 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M263.5 120.3 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M268.1 135.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M271.6 150.4 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M274.0 166.1 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z M275.2 182.0 a2.3 2.3 0 1 0 -4.6 0 a2.3 2.3 0 1 0 4.6 0Z"/>
+    <ellipse cx="150" cy="190" rx="108" ry="148" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1 4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wax-seal" viewBox="0 0 100 100">
+    <defs>
+      <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#f6efdf"/>
+        <stop offset="0.6" stop-color="#ddd0b0"/>
+        <stop offset="1" stop-color="#b9a984"/>
+      </radialGradient>
+    </defs>
+    <path fill="url(#wax)" d="M91.2 44.2 Q92.9 50.0 91.5 55.9 Q90.1 61.8 89.0 68.0 Q87.8 74.3 82.4 77.7 Q77.0 81.2 72.7 85.7 Q68.4 90.2 62.3 91.5 Q56.1 92.7 50.1 91.7 Q44.1 90.8 37.9 90.4 Q31.7 90.1 27.4 85.5 Q23.1 81.0 18.2 77.3 Q13.3 73.6 11.9 67.6 Q10.4 61.6 9.5 55.8 Q8.6 50.0 8.4 43.9 Q8.2 37.7 9.7 31.4 Q11.2 25.1 17.0 21.8 Q22.8 18.6 27.6 15.1 Q32.5 11.6 38.0 8.6 Q43.6 5.6 50.1 4.6 Q56.7 3.6 62.6 6.6 Q68.5 9.5 73.4 13.4 Q78.4 17.2 84.0 20.9 Q89.6 24.6 89.5 31.5 Q89.4 38.4 91.2 44.2Z"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#a6956f" stroke-opacity="0.7" stroke-width="2.2"/>
+    <circle cx="50" cy="50" r="28.5" fill="none" stroke="#fffaf0" stroke-opacity="0.6"/>
+    <text x="50.8" y="61.8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="30" fill="#fffaf0" fill-opacity="0.8">H&amp;B</text>
+    <text x="50" y="61" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="30" fill="#9a8961">H&amp;B</text>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0.5M8 17.5h2M12 17.5h2"/></symbol>
+  <symbol id="i-venue" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M2 21h20M9.5 21v-5.5h5V21M7 12h2M15 12h2"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V7M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12" r="1.8"/></symbol>
+  <symbol id="i-parking" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 17c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M3 21c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M8 14V5.5a2 2 0 0 1 4 0M15 14V5.5a2 2 0 0 0-4 0M8 8.5h7M8 11.5h7"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.6"/><path d="M10 21l2-6 3 3v3M12 15l-1-5.5 4 2.5 2 3M11 9.5l-3.5 3"/></symbol>
+  <symbol id="i-church" viewBox="0 0 24 24"><path d="M12 2v4M10 4h4M6 21V11l6-5 6 5v10M3 21h18M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21M12 11.5v1.5"/></symbol>
+  <symbol id="i-carriage" viewBox="0 0 24 24"><circle cx="7" cy="18" r="2.6"/><circle cx="17" cy="17.5" r="3.2"/><path d="M4 14h13l2.5-6M6 14V9.5h7.5L16 14M3 10h3"/></symbol>
+  <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="M13 6.5l2-2.5 2 2.5-2 2z"/></symbol>
+  <symbol id="i-glasses" viewBox="0 0 24 24"><path d="M6 3h4.5l-.5 6.5a1.7 1.7 0 0 1-3.4 0zM8.3 11.3V20M6.3 20h4M13.5 3H18l-.5 6.5a1.7 1.7 0 0 1-3.4 0zM15.8 11.3V20M13.8 20h4"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21h16M5.5 21v-6h13v6M8 15v-4h8v4M12 11V8.5M12 8.5c-1.2-1-1.2-2.2 0-3.5 1.2 1.3 1.2 2.5 0 3.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2.5v13"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></symbol>
 </svg>
 
-<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-names">
-  <img src="images/intro.jpg" fetchpriority="high" alt="Hanna és Balázs a rózsaszín kastély erkélyén">
-  <div class="splash-veil">
-    <div class="splash-top">
-      <span class="eyebrow">Meghívó</span>
-      <span class="names" id="splash-names">Hanna &amp; Balázs</span>
-    </div>
-    <div class="splash-bottom">
-      <p>Összeházasodunk, és szeretnénk, ha velünk ünnepelnétek.</p>
-      <button class="btn" id="open-invite" type="button">Meghívó megnyitása</button>
-    </div>
+<div class="cover" id="splash" role="dialog" aria-modal="true" aria-labelledby="cover-names">
+  <svg class="cover-folds" id="folds" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <svg class="cover-flap" id="flap" aria-hidden="true"></svg>
+  <div class="cover-text">
+    <span class="caps">Szívből jövő meghívó</span>
+    <span class="names" id="cover-names">Hanna &amp; Balázs</span>
   </div>
+  <button class="seal" id="open-invite" type="button" aria-label="Meghívó megnyitása">
+    <svg aria-hidden="true"><use href="#wax-seal"/></svg>
+  </button>
+  <p class="cover-hint">Koppints a pecsétre</p>
 </div>
 
 <main>
-  <section class="intro wrap">
-    <div class="intro-grid">
-      <div class="portrait">
-        <img src="images/balcony.jpg" alt="Hanna és Balázs egymásra mosolyognak az erkélyen">
+  <section class="hero wrap">
+    <div class="hero-inner">
+      <div class="lace-oval">
+        <svg aria-hidden="true" style="color: var(--lace)"><use href="#lace-oval"/></svg>
+        <span class="names">H &amp; B</span>
       </div>
-      <div class="intro-text">
-        <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
-        <span class="eyebrow">Hanna &amp; Balázs esküvője</span>
-        <h1>Szeretettel várunk benneteket</h1>
-        <p>Egy nyugodt, természetközeli hétvégét tervezünk a családunkkal és a barátainkkal. Kérjük, töltsétek ki a lenti kérdőívet, hogy mindent jól meg tudjunk szervezni.</p>
-        <dl class="facts">
-          <div><dt>Mikor</dt><dd>2027.08.28.</dd></div>
-          <div><dt>Hol</dt><dd>Kerekegyháza</dd></div>
-          <div><dt>Válaszoljatok</dt><dd>2027.07.31.</dd></div>
-        </dl>
-        <a class="scroll-cue" href="#rsvp">Visszajelzés</a>
+      <h1 class="caps">Összeházasodunk</h1>
+      <p class="hero-date">2027. augusztus 28.</p>
+      <p class="caps">Kunsági Major · Kerekegyháza</p>
+      <a class="hero-cue" href="#join">Görgess lejjebb</a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="join">
+    <div class="section-title">
+      <h2 class="script">Csatlakozzatok hozzánk</h2>
+      <p class="caps">ünnepeljük együtt az új fejezetet</p>
+    </div>
+    <div class="oval-photo">
+      <img src="images/oval.jpg" alt="Hanna és Balázs csókja egy régi épület oszlopai előtt">
+      <svg aria-hidden="true"><use href="#lace-oval"/></svg>
+    </div>
+    <div class="prose">
+      <p>Tíz évvel ezelőtt kezdődött a közös történetünk. Most, a tizedik évfordulónkon, egy életre is igent mondunk egymásnak.</p>
+      <p>Ezt a napot azokkal szeretnénk tölteni, akik a legtöbbet jelentik nekünk: veletek.</p>
+      <p>Lent mindent megtaláltok, ami a nagy naphoz kell: a helyszínt, a tudnivalókat és a visszajelzést.</p>
+    </div>
+    <p class="signature script">Hanna &amp; Balázs</p>
+  </section>
+
+  <section class="countdown wrap" aria-label="Visszaszámlálás">
+    <div class="countdown-card">
+      <div class="timer" id="timer">
+        <div><strong id="t-days">000</strong><span>nap</span></div><i>:</i>
+        <div><strong id="t-hours">00</strong><span>óra</span></div><i>:</i>
+        <div><strong id="t-mins">00</strong><span>perc</span></div><i>:</i>
+        <div><strong id="t-secs">00</strong><span>mp</span></div>
+      </div>
+      <p>a nagy napig</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="story">
+    <div class="section-title">
+      <h2 class="script">Történetünk</h2>
+      <p class="caps">tíz év, egy igen</p>
+    </div>
+    <div class="polaroids">
+      <figure class="polaroid one">
+        <img src="images/story-river.jpg" alt="Hanna és Balázs nevetve ölelkeznek a folyóparton">
+        <figcaption>tíz év együtt</figcaption>
+      </figure>
+      <figure class="polaroid two">
+        <img src="images/story-rings.jpg" alt="Összekulcsolt kezek gyűrűkkel">
+        <figcaption>és örökké…</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>Tíz év közös nevetés, kaland és rengeteg emlék van mögöttünk. Idén nyáron a következő fejezetet kezdjük el, és szeretnénk, ha ott lennétek mellettünk.</p>
+    </div>
+  </section>
+
+  <section class="section details-band wrap" id="details">
+    <div class="section-title">
+      <h2 class="caps">A részletek</h2>
+      <p class="script">Szeretettel várunk</p>
+    </div>
+    <div class="env-photo">
+      <span class="back"></span>
+      <img src="images/details.jpg" alt="Hanna a csokrot a magasba emeli az erkélyen, Balázs mellette nevet">
+      <span class="front"></span>
+      <svg class="mini-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax-seal"/></svg>
+    </div>
+    <div class="prose">
+      <p>Egy hosszú, nyári napot tervezünk a pusztán, szabad ég alatt. Itt összegyűjtöttünk mindent, amit érdemes tudni.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="info">
+    <div class="info-block">
+      <div class="section-title">
+        <h2 class="script">Időpont és helyszín</h2>
+      </div>
+      <div class="facts">
+        <div class="fact"><svg class="icon"><use href="#i-calendar"/></svg><h3>Dátum</h3><p>2027. augusztus 28.<br>szombat</p></div>
+        <div class="fact"><svg class="icon"><use href="#i-venue"/></svg><h3>Helyszín</h3><p>Kunsági Major<br>6041 Kerekegyháza, Kunpuszta 76.</p></div>
+        <div class="fact"><svg class="icon"><use href="#i-bed"/></svg><h3>Szállás</h3><p>A helyszínen,<br>mindenkinek biztosítjuk</p></div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="section-title">
+        <h2 class="script">Dress code</h2>
+        <p class="caps">elegáns · nyári · könnyed</p>
+      </div>
+      <div class="prose">
+        <p>Elegáns, mégis könnyed nyári öltözetre gondoltunk, ami illik a szabadtéri, természetközeli hangulathoz. Lenvászon, laza szabás, kényelmes cipő a fűre.</p>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#a3ad8a"></i>zsálya</div>
+        <div class="swatch"><i style="background:#cdbf9f"></i>homok</div>
+        <div class="swatch"><i style="background:#b9c6cf"></i>púderkék</div>
+        <div class="swatch"><i style="background:#e2c2ad"></i>barack</div>
+        <div class="swatch"><i style="background:#7d8763"></i>olíva</div>
+      </div>
+      <div class="prose">
+        <p>Egy kérésünk van: kerüljétek a fehéret, a feketét és a pirosat.</p>
+        <p class="wink">A fehér a menyasszonyé, a fekete túl komoly egy nyári kerti partihoz, a pirosat pedig hagyjuk meg a pipacsoknak.</p>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="section-title">
+        <h2 class="script">Utazás és szállás</h2>
+        <p class="caps">hogyan juttok el hozzánk</p>
+      </div>
+      <div class="map-grid">
+        <iframe class="map-frame" title="Kunsági Major a térképen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076&amp;output=embed"></iframe>
+        <div class="venue">
+          <p class="caps">a helyszín</p>
+          <h3>Kunsági Major</h3>
+          <p>6041 Kerekegyháza, Kunpuszta 76.<br>Budapesttől kb. 80 km-re, Kecskeméttől 25 km-re, a Kiskunsági Nemzeti Park szomszédságában.</p>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076" target="_blank" rel="noopener">Útvonaltervezés</a>
+        </div>
+      </div>
+      <ul class="practical">
+        <li><svg class="icon"><use href="#i-parking"/></svg><div><strong>Parkolás</strong><span>A helyszínen tudtok parkolni.</span></div></li>
+        <li><svg class="icon"><use href="#i-bed"/></svg><div><strong>Szállás</strong><span>Mindenkinek biztosítjuk a szállást a helyszínen.</span></div></li>
+        <li><svg class="icon"><use href="#i-pool"/></svg><div><strong>Medence</strong><span>Lesz medence is, hozzatok fürdőruhát!</span></div></li>
+        <li><svg class="icon"><use href="#i-walk"/></svg><div><strong>Minden egy helyen</strong><span>Minden sétatávolságon belül van.</span></div></li>
+        <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom és lovaskocsi</strong><span>A templomi szertartás és a lovaskocsizás is a nap része.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="info-block">
+      <div class="section-title">
+        <h2 class="script">A nap programja</h2>
+        <p class="caps">hamarosan</p>
+      </div>
+      <div class="program">
+        <div><svg class="icon"><use href="#i-church"/></svg>szertartás</div>
+        <div><svg class="icon"><use href="#i-carriage"/></svg>lovaskocsi</div>
+        <div><svg class="icon"><use href="#i-glasses"/></svg>koccintás</div>
+        <div><svg class="icon"><use href="#i-cake"/></svg>torta</div>
+        <div><svg class="icon"><use href="#i-music"/></svg>tánc</div>
+      </div>
+      <div class="program-line"></div>
+      <div class="prose">
+        <p>A pontos időbeosztást még csiszolgatjuk. Maradjatok velünk, hamarosan itt találjátok!</p>
       </div>
     </div>
   </section>
@@ -400,12 +632,41 @@ footer p { margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: up
     </div>
     </div>
   </section>
+
+  <section class="section faq wrap" id="faq">
+    <div class="section-title">
+      <h2 class="caps">Kérdések</h2>
+      <p class="script">és válaszok</p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Jöhetnek a gyerekek?</summary>
+        <p>Természetesen! A gyerekeket is nagy szeretettel várjuk. A visszajelzésnél írjátok be őket is, és válasszatok nekik gyerekmenüt.</p>
+      </details>
+      <details>
+        <summary>Mivel lephetünk meg titeket?</summary>
+        <p>A legnagyobb ajándék, hogy ott lesztek velünk. Ha mégis szeretnétek valamivel kedveskedni: most kezdjük el közös életünket, így egy borítékba rejtett hozzájárulásnak örülnénk a legjobban, amivel az első közös lépéseinket segítitek.</p>
+      </details>
+      <details>
+        <summary>Hol alszunk?</summary>
+        <p>A helyszínen, mindenkinek biztosítjuk a szállást. Nem kell taxira vagy hazaútra gondolnotok, nyugodtan ünnepelhettek velünk hajnalig.</p>
+      </details>
+      <details>
+        <summary>Hozzunk fürdőruhát?</summary>
+        <p>Igen! A majorban medence is van, érdemes bekészíteni a fürdőruhát.</p>
+      </details>
+      <details>
+        <summary>Kihez fordulhatunk kérdéssel?</summary>
+        <p>Bármilyen kérdéssel keressetek minket bátran, Hannát vagy Balázst, telefonon vagy üzenetben.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <footer class="wrap">
   <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
   <span class="names">Hanna &amp; Balázs</span>
-  <p>2027.08.28. · Kerekegyháza</p>
+  <p class="caps">2027. augusztus 28. · Kunsági Major</p>
 </footer>
 
 <script>
@@ -432,11 +693,6 @@ const editBtn = document.getElementById("edit");
 
 let guests = [{ name: "", menu: MENUS[0] }];
 let saved = loadSaved();
-
-document.getElementById("open-invite").addEventListener("click", () => {
-  splash.classList.add("gone");
-  document.body.classList.remove("locked");
-});
 
 function loadSaved() {
   try {
@@ -647,6 +903,89 @@ form.addEventListener("submit", async e => {
   submitBtn.disabled = false;
   submitBtn.textContent = buttonText;
 });
+
+const flap = document.getElementById("flap");
+const folds = document.getElementById("folds");
+const WEDDING = new Date("2027-08-28T00:00:00+02:00");
+let opening = false;
+
+function drawFlap() {
+  const w = splash.clientWidth;
+  const h = splash.clientHeight;
+  const ratio = h > w ? 0.6 : 0.56;
+  const tip = h * ratio;
+  const small = w < 600;
+  const step = small ? 12 : 16;
+  const band = small ? 12 : 18;
+  const hole = small ? 1.8 : 2.4;
+  splash.style.setProperty("--tip", ratio * 100 + "%");
+
+  function lace(x0, y0, x1, y1) {
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    const ux = (x1 - x0) / len;
+    const uy = (y1 - y0) / len;
+    let nx = -uy;
+    let ny = ux;
+    if ((w / 2 - x0) * nx + (tip / 3 - y0) * ny < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const count = Math.ceil(len / step);
+    const points = [];
+    for (let i = 0; i <= count; i++) points.push([x0 + ux * step * i, y0 + uy * step * i]);
+
+    let d = `M${points[0][0] + nx * band} ${points[0][1] + ny * band} L${points[count][0] + nx * band} ${points[count][1] + ny * band} L${points[count][0]} ${points[count][1]}`;
+    let holes = "";
+    for (let i = count; i > 0; i--) {
+      const [ax, ay] = points[i];
+      const [bx, by] = points[i - 1];
+      const cx = (ax + bx) / 2 - nx * step * 0.75;
+      const cy = (ay + by) / 2 - ny * step * 0.75;
+      d += ` Q${cx} ${cy} ${bx} ${by}`;
+      holes += `<circle cx="${(ax + bx) / 2 + nx * band * 0.42}" cy="${(ay + by) / 2 + ny * band * 0.42}" r="${hole}" fill="#98a47f"/>`;
+    }
+    const edge = `M${points[0][0] + nx * (band + 6)} ${points[0][1] + ny * (band + 6)} L${points[count][0] + nx * (band + 6)} ${points[count][1] + ny * (band + 6)}`;
+    return `<path d="${d}Z" fill="#fbf8f0" fill-opacity="0.95"/>${holes}<path d="${edge}" stroke="#fbf8f0" stroke-opacity="0.6" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+  }
+
+  flap.setAttribute("width", w);
+  flap.setAttribute("height", tip + 24);
+  flap.setAttribute("viewBox", `0 0 ${w} ${tip + 24}`);
+  const fx = w / 2;
+  const fy = tip + (h - tip) * 0.3;
+  folds.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  folds.innerHTML = `<path d="M0 ${h + 1} L${fx} ${fy} L${w} ${h + 1}" fill="none" stroke="#6f7b56" stroke-opacity="0.35"/><path d="M0 ${h} L${fx} ${fy - 1} L${w} ${h}" fill="none" stroke="#fbf8f0" stroke-opacity="0.18"/>`;
+  flap.innerHTML = `<polygon points="0,0 ${w},0 ${w / 2},${tip}" fill="#98a47f"/>` + lace(0, 0, w / 2, tip) + lace(w, 0, w / 2, tip);
+}
+
+function revealPage() {
+  splash.classList.add("gone");
+  document.body.classList.remove("locked");
+}
+
+function openInvite() {
+  if (opening) return;
+  opening = true;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return revealPage();
+  splash.classList.add("opening");
+  setTimeout(() => splash.classList.add("open"), 300);
+  setTimeout(revealPage, 1000);
+}
+
+function tick() {
+  const ms = Math.max(0, WEDDING - new Date());
+  const pad = n => String(n).padStart(2, "0");
+  document.getElementById("t-days").textContent = Math.floor(ms / 86400000);
+  document.getElementById("t-hours").textContent = pad(Math.floor(ms / 3600000) % 24);
+  document.getElementById("t-mins").textContent = pad(Math.floor(ms / 60000) % 60);
+  document.getElementById("t-secs").textContent = pad(Math.floor(ms / 1000) % 60);
+}
+
+splash.addEventListener("click", openInvite);
+window.addEventListener("resize", drawFlap);
+drawFlap();
+tick();
+setInterval(tick, 1000);
 
 renderGuests();
 if (saved || isClosed()) showDone(false);
