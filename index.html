@@ -10,9 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
 <link rel="preload" as="image" href="images/seal.webp">
-<link rel="preload" as="image" href="images/lace-strip@2x.webp">
+<link rel="preload" as="image" href="images/lace.webp">
+<link rel="preload" as="image" href="images/velvet.jpg">
 <style>
-/* Layout: dark green sealed envelope cover; painted hero with a lace oval; paper sections edged with painted foliage; ten-year polaroid wall; dark green envelope with photos; info; RSVP over the tree photo; questions. */
+/* Layout: green velvet envelope cover that opens into a postcard; painted hero with a lace oval; paper sections edged with painted foliage; ten-year polaroid wall; info; RSVP over the tree photo; questions. */
 :root {
   --forest: #25332a;
   --forest-2: #2f4033;
@@ -63,25 +64,23 @@ p { margin: 0; }
 .section-title .script { font-size: clamp(46px, 8vw, 68px); padding-inline: 0.2em; }
 .section-title .caps { color: var(--ink-soft); }
 .prose { max-width: 34em; margin: 0 auto; display: grid; gap: 16px; color: var(--ink-soft); }
-.icon { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.icon { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: url(#ink); }
 
 /* Real lace trim, used as a divider */
 .lace-trim {
-  width: min(300px, 80%);
-  height: 64px;
+  width: min(320px, 80%);
+  height: 56px;
   margin: 0 auto;
-  background: url("images/lace-strip@2x.webp") 0 0 / auto 64px repeat-x;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
-  filter: drop-shadow(0 1px 1px rgba(52, 54, 45, 0.35));
+  background: url("images/lace.webp") center 0 / auto 56px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  filter: sepia(0.35) brightness(0.8) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.5));
 }
 
-/* Painted foliage edging the paper sections */
-.foliage { position: absolute; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: 0.55; }
-.foliage.tl { top: 0; left: 0; width: min(34vw, 460px); }
-.foliage.tr { top: 0; right: 0; width: min(28vw, 380px); }
-.foliage.bl { bottom: 0; left: 0; width: min(36vw, 520px); }
-.foliage.br { bottom: 0; right: 0; width: min(30vw, 400px); transform: scaleX(-1); }
+/* Painted foliage running down both sides of each paper section, fading at its ends */
+.side { position: absolute; top: 0; bottom: 0; z-index: -1; width: clamp(60px, 15vw, 280px); pointer-events: none; mix-blend-mode: multiply; opacity: 0.62; background-repeat: repeat-y; background-size: 100% auto; -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent); mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent); }
+.side.left { left: 0; background-image: url("images/side-left.webp"); }
+.side.right { right: 0; background-image: url("images/side-right.webp"); background-position: 0 -300px; transform: scaleX(-1); }
 
 /* Custom scroll indicator that sits over the page instead of a white strip */
 .scroll-thumb {
@@ -101,7 +100,7 @@ p { margin: 0; }
 .scroll-thumb:hover, .scroll-thumb.drag { width: 8px; }
 @media (pointer: coarse) { .scroll-thumb { display: none; } }
 
-/* Cover: the whole screen is a dark green envelope sealed with crimson wax */
+/* Cover: the screen is a green velvet envelope, lace on the flap, sealed with crimson wax */
 .cover {
   --tip: 56%;
   position: fixed;
@@ -111,64 +110,90 @@ p { margin: 0; }
   cursor: pointer;
   color: var(--beige);
   text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 80%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.28) 85%),
-    var(--forest) url("images/paper-grain.jpg");
-  background-blend-mode: normal, multiply;
+  background: #1e3022 url("images/velvet-dark.jpg");
   perspective: 1800px;
-  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
 }
 .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-.cover-folds { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover-flap { position: absolute; inset: 0 0 auto; transform-origin: top; transition: transform 0.9s ease-in-out; transform-style: preserve-3d; }
-.flap-paper {
+.env-inside { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1) 40%); }
+.postcard {
   position: absolute;
-  inset: 0;
-  background: var(--forest-2) url("images/paper-grain.jpg");
-  background-blend-mode: multiply;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.4));
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  padding: 2.2%;
+  background: #fbf8f0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  container-type: size;
+  transition: transform 1s cubic-bezier(0.3, 0.6, 0.2, 1);
 }
+.postcard-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2cqh;
+  color: var(--lace);
+  background:
+    linear-gradient(rgba(30, 38, 30, 0.52), rgba(30, 38, 30, 0.66)),
+    url("images/painting.jpg") center / cover;
+}
+.postcard-face .mini-oval { position: relative; height: 40cqh; aspect-ratio: 760 / 940; display: grid; place-items: center; }
+.postcard-face .mini-oval img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.postcard-face .names { position: relative; font-size: 5.4cqh; }
+.postcard-face .caps { font-size: 1.7cqh; letter-spacing: 0.24em; }
+.postcard-face .pc-date { font-size: 4.8cqh; font-weight: 300; line-height: 1.1; }
+.pocket { position: absolute; inset: 0; z-index: 2; background: #2a4a2e url("images/velvet.jpg"); filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.35)); }
+.pocket-folds { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env-flap { position: absolute; top: 0; left: 0; right: 0; z-index: 3; transform-origin: top; transition: transform 0.85s ease-in-out; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45)); }
+.flap-velvet { position: absolute; inset: 0; background: url("images/velvet.jpg"); }
+.flap-velvet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.12)); }
 .flap-lace {
   position: absolute;
   top: 0;
   left: 0;
-  height: var(--lace-h, 48px);
-  background: url("images/lace-strip@2x.webp") 0 0 / auto 100% repeat-x;
+  height: var(--lace-h, 60px);
+  background: url("images/lace.webp") 0 0 / auto 100% repeat-x;
   transform-origin: 0 0;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
 }
-.cover.open .cover-flap { transform: rotateX(178deg); }
+.cover.open .env-flap { transform: rotateX(180deg); }
+.cover.flap-back .env-flap { z-index: 0; opacity: 0; transition: transform 0.85s ease-in-out, opacity 0.3s ease; }
 .cover-text {
   position: absolute;
+  z-index: 4;
   left: 50%;
-  top: calc(var(--tip) * 0.42);
+  top: calc(var(--tip) * 0.4);
   width: min(86vw, 620px);
   transform: translate(-50%, -50%);
   transition: opacity 0.4s ease;
 }
-.cover-text .names { display: block; font-size: clamp(56px, 9vw, 104px); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+.cover-text .names { display: block; font-size: clamp(56px, 9vw, 104px); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
 .seal {
   position: absolute;
+  z-index: 5;
   left: 50%;
   top: var(--tip);
-  width: clamp(130px, 22vmin, 210px);
-  aspect-ratio: 1;
+  width: clamp(140px, 25vmin, 240px);
+  aspect-ratio: 630 / 602;
   padding: 0;
   border: 0;
   background: url("images/seal.webp") center / contain no-repeat;
   cursor: pointer;
-  transform: translate(-50%, -50%) rotate(-6deg);
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+  transform: translate(-50%, -50%) rotate(-4deg);
+  filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.5));
   transition: transform 0.4s ease, opacity 0.4s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.cover:hover .seal { transform: translate(-50%, -50%) rotate(-6deg) scale(1.03); }
+.cover:hover .seal { transform: translate(-50%, -50%) rotate(-4deg) scale(1.03); }
 .seal:focus-visible { outline: 2px solid var(--beige); outline-offset: 6px; border-radius: 50%; }
-.cover-hint { position: absolute; left: 0; right: 0; bottom: calc(9% + env(safe-area-inset-bottom, 0px)); font-family: var(--ui); font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.4s ease; }
+.cover-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); font-family: var(--ui); font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.4s ease; }
 .cover.opening .cover-text, .cover.opening .cover-hint { opacity: 0; }
-.cover.opening .seal { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.25); }
+.cover.opening .seal { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(1.25); }
+.cover.card-front .postcard { z-index: 6; }
 @media (max-aspect-ratio: 1 / 1) {
-  .cover-text { top: calc(var(--tip) + (100% - var(--tip)) * 0.38); }
+  .cover-text { top: calc(var(--tip) + (100% - var(--tip)) * 0.36); }
   .cover-text .names { font-size: clamp(48px, 14vw, 74px); }
 }
 
@@ -187,17 +212,17 @@ p { margin: 0; }
     url("images/painting.jpg") center / cover;
 }
 .hero-inner { display: grid; justify-items: center; gap: 18px; }
-.lace-oval { position: relative; width: clamp(220px, 30vw, 300px); aspect-ratio: 740 / 920; display: grid; place-items: center; }
+.lace-oval { position: relative; width: clamp(230px, 30vw, 310px); aspect-ratio: 760 / 940; display: grid; place-items: center; }
 .lace-oval img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); }
-.lace-oval .names { position: relative; font-size: clamp(52px, 7vw, 72px); }
+.lace-oval .names { position: relative; font-size: clamp(38px, 4.6vw, 50px); padding-inline: 0.15em; }
 .hero .caps { font-size: clamp(13px, 1.8vw, 16px); }
 .hero-date { font-size: clamp(34px, 5vw, 48px); font-weight: 300; letter-spacing: 0.04em; }
 .hero-cue { margin-top: 18px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lace); text-decoration: none; opacity: 0.85; }
 
 /* Join us */
-.oval-photo { position: relative; width: clamp(250px, 36vw, 340px); aspect-ratio: 740 / 920; margin: 0 auto clamp(32px, 5vw, 48px); }
-.oval-photo .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: ellipse(37.2% 39.6% at 50% 50%); }
-.oval-photo .frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(52, 54, 45, 0.7)) drop-shadow(0 6px 10px rgba(52, 54, 45, 0.25)); }
+.oval-photo { position: relative; width: clamp(260px, 38vw, 360px); aspect-ratio: 760 / 940; margin: 0 auto clamp(32px, 5vw, 48px); }
+.oval-photo .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: ellipse(35.2% 37.9% at 50% 50%); }
+.oval-photo .frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(0.25) brightness(0.9) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.7)) drop-shadow(0 6px 10px rgba(52, 54, 45, 0.25)); }
 .signature { margin-top: 28px; font-size: clamp(42px, 6vw, 56px); color: var(--ink); }
 
 /* Countdown band */
@@ -238,26 +263,11 @@ p { margin: 0; }
 .polaroid:nth-child(9) { --r: -1.5deg; --y: 16px; }
 .polaroid:nth-child(10) { --r: 2.5deg; }
 
-/* Details band: dark green, a real envelope with photos */
-.details-band { background: var(--forest) url("images/paper-grain.jpg"); background-blend-mode: multiply; color: var(--beige); }
-.details-band .section-title .caps { color: var(--beige); font-size: clamp(22px, 3.4vw, 30px); letter-spacing: 0.2em; font-weight: 400; }
-.details-band .section-title .script { color: var(--beige); }
-.envelope { position: relative; width: min(88vw, 480px); aspect-ratio: 1000 / 1080; margin: 0 auto 40px; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.45)); }
-.envelope > img, .envelope > .pic { position: absolute; }
-.envelope .back, .envelope .front { inset: 0; width: 100%; height: 100%; }
-.envelope .pic { margin: 0; padding: 2.2% 2.2% 0; background: #fdfbf6; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); }
-.envelope .pic img { width: 100%; height: auto; }
-.envelope .pic.left { left: 3%; top: 15%; width: 46%; transform: rotate(-9deg); padding-bottom: 2.2%; }
-.envelope .pic.right { right: 3%; top: 17%; width: 46%; transform: rotate(8deg); padding-bottom: 2.2%; }
-.envelope .pic.center { left: 30%; top: 3%; width: 40%; transform: rotate(-1deg); padding-bottom: 2.2%; }
-.envelope .mini-seal { left: 50%; top: 66%; width: 19%; transform: translate(-50%, -50%) rotate(-6deg); filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.4)); }
-.details-band .prose { color: var(--beige); opacity: 0.92; }
-
 /* Info blocks on paper */
 .info-block + .info-block { margin-top: clamp(72px, 11vw, 112px); }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 860px; margin: 0 auto; }
 .fact { display: grid; justify-items: center; gap: 8px; min-width: 0; }
-.fact .icon { color: var(--sage-deep); }
+.fact .icon { width: 76px; height: 76px; color: var(--sage-deep); }
 .fact h3 { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; }
 .fact p { color: var(--ink-soft); line-height: 1.45; }
 .swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 30px 0 26px; }
@@ -270,13 +280,13 @@ p { margin: 0; }
 .venue h3 { font-size: clamp(30px, 4vw, 40px); font-weight: 400; }
 .venue p { color: var(--ink-soft); }
 .practical { list-style: none; margin: clamp(40px, 6vw, 56px) auto 0; padding: 0; max-width: 960px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 32px; text-align: left; }
-.practical li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
-.practical .icon { width: 36px; height: 36px; color: var(--sage-deep); }
+.practical li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 14px; align-items: start; }
+.practical .icon { width: 54px; height: 54px; color: var(--sage-deep); }
 .practical strong { display: block; font-weight: 600; }
 .practical span { color: var(--ink-soft); line-height: 1.45; }
 .program { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px clamp(18px, 4vw, 44px); margin: 8px auto 30px; max-width: 760px; }
 .program div { display: grid; justify-items: center; gap: 8px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
-.program .icon { color: var(--sage-deep); }
+.program .icon { width: 60px; height: 60px; color: var(--sage-deep); }
 .program-line { width: min(100%, 520px); height: 1px; margin: 0 auto 24px; background: repeating-linear-gradient(90deg, var(--sage) 0 6px, transparent 6px 12px); }
 
 .btn {
@@ -298,7 +308,7 @@ p { margin: 0; }
 .venue .btn { justify-self: start; margin-top: 6px; }
 
 /* RSVP: tree photo fills the right side, the card overlaps its left edge */
-.rsvp { position: relative; padding-block: clamp(80px, 10vw, 140px); }
+.rsvp { position: relative; isolation: isolate; padding-block: clamp(80px, 10vw, 140px); }
 .rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--sage-light); }
 .rsvp-bg picture { display: block; position: sticky; top: 0; height: 100vh; }
 .rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 40%; }
@@ -390,9 +400,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .foliage { opacity: 0.4; }
-  .foliage.tl, .foliage.bl { width: 52vw; }
-  .foliage.tr, .foliage.br { width: 44vw; }
+  .side { width: 9vw; opacity: 0.5; -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); }
   .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
   .polaroid { padding: 7px 7px 0; }
   .polaroid figcaption { font-size: 24px; padding-block: 4px 6px; }
@@ -414,32 +422,120 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cover, .cover-flap, .seal, .btn, .chip span { transition: none; }
+  .cover, .env-flap, .postcard, .seal, .btn, .chip span { transition: none; }
 }
 </style>
 </head>
 <body class="locked">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0.5M8 17.5h2M12 17.5h2"/></symbol>
-  <symbol id="i-venue" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11M2 21h20M9.5 21v-5.5h5V21M7 12h2M15 12h2"/></symbol>
-  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V7M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="12" r="1.8"/></symbol>
-  <symbol id="i-parking" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3"/></symbol>
-  <symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 17c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M3 21c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0M8 14V5.5a2 2 0 0 1 4 0M15 14V5.5a2 2 0 0 0-4 0M8 8.5h7M8 11.5h7"/></symbol>
-  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="M13 6.2 11.6 13l-2.4 7.5M11.6 13l3.2 2.8.9 4.7M12.6 8.4l-3.3 2.4-.8 2.6M12.8 8.6l2.6 2.6 2.6.6"/></symbol>
-  <symbol id="i-church" viewBox="0 0 24 24"><path d="M12 2v4M10 4h4M6 21V11l6-5 6 5v10M3 21h18M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21M12 11.5v1.5"/></symbol>
-  <symbol id="i-carriage" viewBox="0 0 24 24"><circle cx="7" cy="18" r="2.6"/><circle cx="17" cy="17.5" r="3.2"/><path d="M4 14h13l2.5-6M6 14V9.5h7.5L16 14M3 10h3"/></symbol>
-  <symbol id="i-glasses" viewBox="0 0 24 24"><path d="M6 3h4.5l-.5 6.5a1.7 1.7 0 0 1-3.4 0zM8.3 11.3V20M6.3 20h4M13.5 3H18l-.5 6.5a1.7 1.7 0 0 1-3.4 0zM15.8 11.3V20M13.8 20h4"/></symbol>
-  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21h16M5.5 21v-6h13v6M8 15v-4h8v4M12 11V8.5M12 8.5c-1.2-1-1.2-2.2 0-3.5 1.2 1.3 1.2 2.5 0 3.5"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2.5v13"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></symbol>
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3"/>
+  </filter>
+  <symbol id="i-date" viewBox="0 0 64 64">
+    <path d="M14 15c8-3 26-3 36 0"/>
+    <path d="M30 13c-2-4-6-6-10-6m10 6c3-4 7-5 11-4"/>
+    <path d="M20 10c-2 1-3 3-2 5 2-1 3-3 2-5zm20-2c2 1 3 3 2 5-2-1-3-3-2-5z"/>
+    <path d="M16 18h32v32l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2z"/>
+    <path d="M16 25h32"/>
+    <circle cx="22" cy="21.5" r="1"/><circle cx="42" cy="21.5" r="1"/>
+    <text x="32" y="44" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-style="italic" fill="currentColor" stroke="none">28</text>
+  </symbol>
+  <symbol id="i-venue" viewBox="0 0 64 64">
+    <path d="M10 52h46"/>
+    <path d="M14 52V31l13-11 13 11v21"/>
+    <path d="M10 34l17-15 17 15"/>
+    <path d="M27 19l9-6h12l6 6v33"/>
+    <path d="M44 19h10M40 31V19"/>
+    <path d="M23 52V41h8v11M17 35h5v5h-5zM32 35h5v5h-5zM45 26h5v5h-5zM45 36h5v5h-5z"/>
+    <path d="M33 10v-4h3v6"/>
+    <path d="M4 52c0-6 1-12 2-16M6 36c-3-1-4-5-2-8 0-4 4-6 7-4 3-2 7 1 6 5 2 3 0 7-4 7-2 2-5 2-7 0z"/>
+  </symbol>
+  <symbol id="i-bed" viewBox="0 0 64 64">
+    <path d="M38 10a14 14 0 1 0 14 20 12 12 0 1 1-14-20z"/>
+    <path d="M18 14v4m-2-2h4M12 28v3m-1.5-1.5h3M30 8v3m-1.5-1.5h3"/>
+    <path d="M8 54h48M12 54V42l12-9 12 9v12"/>
+    <path d="M36 54V44l8-6 8 6v10"/>
+    <path d="M21 54v-7h6v7M41 46h6v5h-6z"/>
+  </symbol>
+  <symbol id="i-parking" viewBox="0 0 64 64">
+    <path d="M6 44h4m42 0h6M10 44c0-3 2-5 5-5s5 2 5 5m22 0c0-3 2-5 5-5s5 2 5 5M20 44h22"/>
+    <circle cx="15" cy="44" r="4"/><circle cx="47" cy="44" r="4"/>
+    <path d="M7 44v-6c0-2 2-3 4-3h6l6-8c1-1 2-2 4-2h12c2 0 3 1 4 2l5 8h5c3 0 5 2 5 5v4"/>
+    <path d="M23 35l5-7h6v7zM38 35v-7h3l4 7z"/>
+    <path d="M6 52c8-2 16 0 24-1s18-1 28 0"/>
+  </symbol>
+  <symbol id="i-pool" viewBox="0 0 64 64">
+    <path d="M6 44c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0M10 52c4-3 8-3 12 0s8 3 12 0 8-3 12 0 6 2 8 1"/>
+    <path d="M44 42V14m6 28V20m-12 22V24"/>
+    <path d="M42.5 14c0-4 3-4 3 0v8c0 3-3 3-3 0zM48.5 20c0-4 3-4 3 0v7c0 3-3 3-3 0z"/>
+    <path d="M38 24c-3-2-6-2-8 0M44 30c3-3 8-4 11-3M50 34c-4-2-8 0-9 2"/>
+    <path d="M14 30c1-3 4-4 6-2 2-3 6-2 6 1"/>
+  </symbol>
+  <symbol id="i-walk" viewBox="0 0 64 64">
+    <path d="M6 58c10-4 20-5 24-10s-4-10 2-15 10-5 14-8"/>
+    <path d="M18 58c8-3 16-4 22-9s0-10 6-14 8-4 10-6"/>
+    <path d="M21 53.5c0-1.5 2-2 2.5-.5s-1 2.5-2 2zm6-2c0-1.5 2-2 2.5-.5s-1 2.5-2 2zM33 41c0-1.5 2-2 2.5-.5s-1 2.5-2 2zm4-4c0-1.5 2-2 2.5-.5s-1 2.5-2 2z"/>
+    <path d="M50 26v-8m0 4l-3-3m3 1l3-2"/>
+    <path d="M50 18c-4 1-8-1-8-5 0-3 2-5 4-5 0-3 3-5 6-4 3-1 6 1 6 4 2 1 3 3 2 5 0 3-3 5-6 5-1 1-3 1-4 0z"/>
+  </symbol>
+  <symbol id="i-church" viewBox="0 0 64 64">
+    <path d="M8 54h48"/>
+    <path d="M18 54V32l10-9 10 9v22"/>
+    <path d="M38 54V22l6-8 6 8v32"/>
+    <path d="M44 14V6m-3 3h6"/>
+    <path d="M24 54v-8a4 4 0 0 1 8 0v8M41 28a3 3 0 0 1 6 0v5h-6zM22 37h4M30 37h4"/>
+    <path d="M14 54c-1-5 0-10-1-14m0 0c-4-1-5-6-2-8 0-4 5-5 7-2 3 0 4 4 2 6 1 3-2 5-5 4"/>
+  </symbol>
+  <symbol id="i-rings" viewBox="0 0 64 64">
+    <circle cx="25" cy="38" r="12"/><circle cx="25" cy="38" r="9.5"/>
+    <circle cx="39" cy="38" r="12"/><circle cx="39" cy="38" r="9.5"/>
+    <path d="M32 22c-2-6 1-12 7-14-1 6-3 10-7 14zm0 0c-4-3-10-3-13 0 4 3 9 3 13 0z"/>
+  </symbol>
+  <symbol id="i-carriage" viewBox="0 0 64 64">
+    <circle cx="20" cy="46" r="9"/><circle cx="20" cy="46" r="1.5"/>
+    <path d="M20 37v18M11 46h18M14 40l12 12M26 40L14 52"/>
+    <circle cx="44" cy="48" r="6"/><path d="M44 42v12M38 48h12"/>
+    <path d="M12 36c4-2 8-14 20-14h10c4 0 7 4 8 10l1 4H12z"/>
+    <path d="M30 22v14M40 22c2 4 2 10 0 14"/>
+    <path d="M52 36l8-4"/>
+  </symbol>
+  <symbol id="i-glasses" viewBox="0 0 64 64">
+    <path d="M14 12h12c0 8-2 14-6 15-4-1-6-7-6-15zM20 27v20m-6 0h12"/>
+    <path d="M38 14l11 3c-2 8-5 13-9 13-4-2-4-8-2-16zM40 30l-5 19m-5-2l11 3"/>
+    <path d="M29 9l2-4m3 6l4-2m-9 6l-3-2"/>
+  </symbol>
+  <symbol id="i-cake" viewBox="0 0 64 64">
+    <path d="M10 54h44M14 54V42h36v12M19 42V32h26v10M24 32V23h16v9"/>
+    <path d="M14 46c4 2 8 2 12 0s8-2 12 0 8 2 12 0M19 36c4 2 8 2 13 0s9-2 13 0"/>
+    <path d="M32 23c-3-3-3-7 0-9 3 2 3 6 0 9zM28 18c-3-1-4-4-2-6 2 1 3 4 2 6zM36 18c3-1 4-4 2-6-2 1-3 4-2 6z"/>
+  </symbol>
+  <symbol id="i-music" viewBox="0 0 64 64">
+    <path d="M24 46V16l22-5v30"/>
+    <path d="M24 21l22-5"/>
+    <ellipse cx="19" cy="46" rx="5.5" ry="4" transform="rotate(-20 19 46)"/>
+    <ellipse cx="41" cy="41" rx="5.5" ry="4" transform="rotate(-20 41 41)"/>
+    <path d="M8 56c6-4 12-5 18-3s14 1 20-4 10-6 12-5"/>
+    <path d="M18 54c-1-3 1-6 4-6 0 3-1 5-4 6zM34 53c0-3 3-5 6-4-1 3-3 5-6 4zM48 46c1-3 4-4 6-3-1 3-4 4-6 3z"/>
+  </symbol>
 </svg>
 
 <div class="scroll-thumb" id="scroll-thumb" aria-hidden="true"></div>
 
 <div class="cover" id="splash" role="dialog" aria-modal="true" aria-labelledby="cover-names">
-  <svg class="cover-folds" id="folds" aria-hidden="true" preserveAspectRatio="none"></svg>
-  <div class="cover-flap" id="flap" aria-hidden="true">
-    <div class="flap-paper" id="flap-paper"></div>
+  <div class="env-inside"></div>
+  <div class="postcard" id="postcard" aria-hidden="true">
+    <div class="postcard-face">
+      <div class="mini-oval"><img src="images/lace-oval.webp" alt=""><span class="names">H &amp; B</span></div>
+      <span class="caps">Összeházasodunk</span>
+      <span class="pc-date">2027. augusztus 28.</span>
+      <span class="caps">Kunsági Major · Kerekegyháza</span>
+    </div>
+  </div>
+  <div class="pocket" id="pocket"><svg class="pocket-folds" id="folds" preserveAspectRatio="none"></svg></div>
+  <div class="env-flap" id="flap">
+    <div class="flap-velvet" id="flap-velvet"></div>
     <div class="flap-lace" id="lace-left"></div>
     <div class="flap-lace" id="lace-right"></div>
   </div>
@@ -465,8 +561,8 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 
   <section class="section wrap" id="join" data-bar="#efeadf">
-    <img class="foliage tl" src="images/foliage-a.webp" alt="" loading="lazy">
-    <img class="foliage br" src="images/foliage-b.webp" alt="" loading="lazy">
+    <div class="side left" aria-hidden="true"></div>
+    <div class="side right" aria-hidden="true"></div>
     <div class="section-title">
       <h2 class="script">Csatlakozzatok hozzánk</h2>
       <p class="caps">ünnepeljük együtt az új fejezetet</p>
@@ -496,8 +592,8 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 
   <section class="section wrap" id="story" data-bar="#efeadf">
-    <img class="foliage tr" src="images/foliage-b.webp" alt="" loading="lazy">
-    <img class="foliage bl" src="images/foliage-c.webp" alt="" loading="lazy">
+    <div class="side left" aria-hidden="true"></div>
+    <div class="side right" aria-hidden="true"></div>
     <div class="section-title">
       <h2 class="script">Történetünk</h2>
       <p class="caps">tíz év, tíz pillanat</p>
@@ -519,33 +615,15 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
   </section>
 
-  <section class="section details-band wrap" id="details" data-bar="#25332a">
-    <div class="section-title">
-      <h2 class="caps">A részletek</h2>
-      <p class="script">Szeretettel várunk</p>
-    </div>
-    <div class="envelope">
-      <img class="back" src="images/env-back.webp" alt="" loading="lazy">
-      <figure class="pic left"><img src="images/env-trees.jpg" alt="Hanna és Balázs nevetnek a fák alatt" loading="lazy"></figure>
-      <figure class="pic right"><img src="images/env-river.jpg" alt="Ölelés a Duna-parton" loading="lazy"></figure>
-      <figure class="pic center"><img src="images/env-balcony.jpg" alt="Hanna a csokrot a magasba emeli az erkélyen" loading="lazy"></figure>
-      <img class="front" src="images/env-front.webp" alt="" loading="lazy">
-      <img class="mini-seal" src="images/seal.webp" alt="">
-    </div>
-    <div class="prose">
-      <p>Egy hosszú, nyári napot tervezünk a pusztán, szabad ég alatt. Itt összegyűjtöttünk mindent, amit érdemes tudni.</p>
-    </div>
-  </section>
-
   <section class="section wrap" id="info" data-bar="#efeadf">
-    <img class="foliage tl" src="images/foliage-a.webp" alt="" loading="lazy">
-    <img class="foliage br" src="images/foliage-c.webp" alt="" loading="lazy">
+    <div class="side left" aria-hidden="true"></div>
+    <div class="side right" aria-hidden="true"></div>
     <div class="info-block">
       <div class="section-title">
         <h2 class="script">Időpont és helyszín</h2>
       </div>
       <div class="facts">
-        <div class="fact"><svg class="icon"><use href="#i-calendar"/></svg><h3>Dátum</h3><p>2027. augusztus 28.<br>szombat</p></div>
+        <div class="fact"><svg class="icon"><use href="#i-date"/></svg><h3>Dátum</h3><p>2027. augusztus 28.<br>szombat</p></div>
         <div class="fact"><svg class="icon"><use href="#i-venue"/></svg><h3>Helyszín</h3><p>Kunsági Major<br>6041 Kerekegyháza, Kunpuszta 76.</p></div>
         <div class="fact"><svg class="icon"><use href="#i-bed"/></svg><h3>Szállás</h3><p>A helyszínen,<br>mindenkinek biztosítjuk</p></div>
       </div>
@@ -615,6 +693,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 
   <section class="rsvp wrap" id="rsvp" data-bar="#efeadf">
+    <div class="side left" aria-hidden="true"></div>
     <div class="rsvp-bg" aria-hidden="true">
       <picture>
         <source media="(max-width: 760px)" srcset="images/trees-mobile.jpg">
@@ -732,7 +811,8 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 </main>
 
 <footer class="wrap" data-bar="#efeadf">
-  <img class="foliage tl" src="images/foliage-c.webp" alt="" loading="lazy">
+  <div class="side left" aria-hidden="true"></div>
+  <div class="side right" aria-hidden="true"></div>
   <div class="lace-trim" aria-hidden="true"></div>
   <span class="names">Hanna &amp; Balázs</span>
   <p class="caps">2027. augusztus 28. · Kunsági Major</p>
@@ -974,14 +1054,17 @@ form.addEventListener("submit", async e => {
 });
 
 const flap = document.getElementById("flap");
-const flapPaper = document.getElementById("flap-paper");
+const flapVelvet = document.getElementById("flap-velvet");
 const laceLeft = document.getElementById("lace-left");
 const laceRight = document.getElementById("lace-right");
+const pocket = document.getElementById("pocket");
 const folds = document.getElementById("folds");
+const postcard = document.getElementById("postcard");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const thumb = document.getElementById("scroll-thumb");
 const WEDDING = new Date("2027-08-28T00:00:00+02:00");
 let opening = false;
+let cover = {};
 
 function drawCover() {
   const w = splash.clientWidth;
@@ -989,21 +1072,35 @@ function drawCover() {
   const portrait = h > w;
   const ratio = portrait ? 0.42 : 0.56;
   const tip = h * ratio;
-  const laceH = w < 600 ? 34 : 48;
+  const half = w / 2;
+  const laceH = w < 600 ? 64 : 104;
+  const round = Math.min(w, h) * 0.03;
   splash.style.setProperty("--tip", ratio * 100 + "%");
 
   flap.style.height = tip + "px";
-  flapPaper.style.clipPath = `polygon(0 0, 100% 0, 50% ${tip}px)`;
-
-  const half = w / 2;
-  const len = Math.hypot(half, tip);
+  const k = round / Math.hypot(half, tip);
+  flapVelvet.style.clipPath = `path("M0 0 H${w} L${half + half * k} ${tip - tip * k} Q${half} ${tip} ${half - half * k} ${tip - tip * k} Z")`;
+  const len = Math.hypot(half, tip) - round * 0.6;
   const angle = Math.atan2(tip, half) * 180 / Math.PI;
   laceLeft.style.cssText = `--lace-h:${laceH}px;width:${len}px;transform:rotate(${angle}deg)`;
-  laceRight.style.cssText = `--lace-h:${laceH}px;width:${len}px;transform:translate(${half}px, ${tip}px) rotate(${-angle}deg)`;
+  laceRight.style.cssText = `--lace-h:${laceH}px;width:${len}px;transform:translate(${w}px, 0) rotate(${180 - angle}deg) scaleY(-1)`;
 
-  const fy = tip + (h - tip) * (portrait ? 0.66 : 0.32);
+  const pv = tip * 0.94;
+  pocket.style.clipPath = `polygon(0 0, ${half}px ${pv}px, ${w}px 0, ${w}px ${h}px, 0 ${h}px)`;
+  const fy = tip + (h - tip) * (portrait ? 0.66 : 0.34);
   folds.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  folds.innerHTML = `<path d="M-2 ${h + 2} L${half} ${fy} L${w + 2} ${h + 2}" fill="rgba(0,0,0,0.06)" stroke="rgba(0,0,0,0.35)" stroke-width="1"/><path d="M-2 ${h + 3} L${half} ${fy + 1.5} L${w + 2} ${h + 3}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
+  folds.innerHTML =
+    `<polygon points="0,0 ${half},${pv} ${half},${fy} 0,${h}" fill="rgba(0,0,0,0.10)"/>` +
+    `<polygon points="${w},0 ${half},${pv} ${half},${fy} ${w},${h}" fill="rgba(255,255,255,0.025)"/>` +
+    `<path d="M0 ${h} L${half} ${fy} L${w} ${h}" fill="rgba(0,0,0,0.06)" stroke="rgba(0,0,0,0.4)" stroke-width="1.2"/>` +
+    `<path d="M0 ${h + 1.5} L${half} ${fy + 1.5} L${w} ${h + 1.5}" fill="none" stroke="rgba(255,255,255,0.10)"/>`;
+
+  const cw = portrait ? w * 0.66 : w * 0.4;
+  const ch = cw * h / w;
+  postcard.style.width = cw + "px";
+  postcard.style.height = ch + "px";
+  postcard.style.transform = `translate(-50%, ${pv * 0.5}px)`;
+  cover = { w, h, cw, ch, pv };
 }
 
 function revealPage() {
@@ -1016,9 +1113,19 @@ function openInvite() {
   if (opening) return;
   opening = true;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return revealPage();
+  const { w, h, cw, ch } = cover;
   splash.classList.add("opening");
-  setTimeout(() => splash.classList.add("open"), 300);
-  setTimeout(revealPage, 1100);
+  setTimeout(() => splash.classList.add("open"), 250);
+  setTimeout(() => {
+    splash.classList.add("flap-back");
+    postcard.style.transform = `translate(-50%, ${h * 0.05}px)`;
+  }, 1050);
+  setTimeout(() => {
+    splash.classList.add("card-front");
+    const scale = Math.max(w / cw, h / ch) * 1.06;
+    postcard.style.transform = `translate(-50%, ${(h - ch) / 2}px) scale(${scale})`;
+  }, 2050);
+  setTimeout(revealPage, 2900);
 }
 
 function tick() {
@@ -1069,7 +1176,7 @@ thumb.addEventListener("pointerdown", e => {
 });
 
 splash.addEventListener("click", openInvite);
-window.addEventListener("resize", () => { drawCover(); updateChrome(); });
+window.addEventListener("resize", () => { if (!opening) drawCover(); updateChrome(); });
 window.addEventListener("scroll", updateChrome, { passive: true });
 drawCover();
 tick();
