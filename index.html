@@ -133,6 +133,7 @@ p { margin: 0; }
   transition: opacity 0.7s ease, visibility 0s linear 0.7s;
 }
 .cover.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.cover { transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
 .env-inside { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1) 40%); }
 .postcard {
   position: absolute;
@@ -164,7 +165,7 @@ p { margin: 0; }
 .postcard-face .pc-date { font-size: 4.8cqh; font-weight: 300; line-height: 1.1; }
 .pocket { position: absolute; inset: 0; z-index: 2; background: var(--moss) url("images/velvet.jpg"); filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.35)); }
 .pocket-folds { position: absolute; inset: 0; width: 100%; height: 100%; }
-.env-flap { position: absolute; top: 0; left: 0; right: 0; z-index: 3; transform-origin: top; transition: transform 0.85s ease-in-out; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45)); }
+.env-flap { position: absolute; top: 0; left: 0; right: 0; z-index: 3; transform-origin: top; transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45)); }
 .flap-velvet { position: absolute; inset: 0; background: url("images/velvet.jpg"); }
 .flap-velvet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.12)); }
 .lace-half { position: absolute; top: 0; left: 0; right: 0; }
@@ -178,9 +179,9 @@ p { margin: 0; }
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
 }
 .cover.open .env-flap { transform: rotateX(180deg); }
-.cover.opening .flap-lace { filter: none; }
+.cover.opening .flap-lace, .cover.opening .env-flap { filter: none; }
 .env-flap { will-change: transform; }
-.cover.flap-back .env-flap { z-index: 0; opacity: 0; transition: transform 0.85s ease-in-out, opacity 0.3s ease; }
+.cover.flap-back .env-flap { z-index: 0; }
 .cover-text {
   position: absolute;
   z-index: 4;
@@ -212,7 +213,9 @@ p { margin: 0; }
 .cover-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); font-family: var(--type); font-size: 15px; letter-spacing: 0.14em; color: var(--ivory); opacity: 0.8; transition: opacity 0.4s ease; }
 .cover.opening .cover-text, .cover.opening .cover-hint { opacity: 0; }
 .cover.opening .seal { opacity: 0; transform: translate(-50%, -38%) rotate(-4deg) scale(1.25); }
-.cover.card-front .postcard { z-index: 6; }
+.pocket, .env-inside { transition: opacity 1s ease; }
+.cover.card-front .pocket, .cover.card-front .env-inside { opacity: 0; }
+.postcard { will-change: transform; }
 @media (max-aspect-ratio: 1 / 1) {
   .cover-text { top: calc(var(--tip) + (100% - var(--tip)) * 0.36); }
   .cover-text .names { font-size: clamp(54px, 15vw, 82px); }
@@ -273,13 +276,6 @@ p { margin: 0; }
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25), 0 30px 60px -20px rgba(0, 0, 0, 0.55);
   transform: rotate(-0.6deg);
 }
-.letter::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(120, 100, 60, 0.12) 100%);
-}
 .letter-seal { position: absolute; left: 50%; top: 0; width: clamp(84px, 12vw, 110px); transform: translate(-50%, -42%) rotate(-5deg); filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.4)); }
 .letter-head { display: grid; justify-items: center; gap: 10px; margin-bottom: clamp(28px, 5vw, 40px); }
 .letter-head .script { font-size: clamp(44px, 7vw, 62px); padding-inline: 0.2em; }
@@ -294,6 +290,10 @@ p { margin: 0; }
   .letter-text { font-size: 15px; }
   .letter .signature { font-size: 40px; }
 }
+
+/* Handmade cotton paper: the sheet is painted on a canvas behind each card */
+.handmade { position: relative; isolation: isolate; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.paper-sheet { position: absolute; left: -14px; top: -14px; z-index: -1; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22)) drop-shadow(0 22px 26px rgba(0, 0, 0, 0.38)); }
 
 /* Countdown band */
 .countdown {
@@ -458,6 +458,9 @@ select {
 
 footer { position: relative; isolation: isolate; padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 10px; text-align: center; }
 footer .names { font-size: 52px; padding-inline: 0.2em; }
+footer.paper { padding-top: clamp(90px, 10vw, 130px); }
+.closing { margin: 0 0 6px; width: min(440px, 80vw); }
+.closing img { width: 100%; height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
 footer .caps { font-size: 13px; color: var(--ink-soft); }
 
 .btn:focus-visible, .chip input:focus-visible + span, .stepper button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, .link-btn:focus-visible {
@@ -639,7 +642,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 
   <section class="letter-band wrap" id="join" data-bar="#393f2c">
     <div class="band-lace" aria-hidden="true"></div>
-    <article class="letter">
+    <article class="letter handmade">
       <img class="letter-seal" src="images/seal.webp" alt="">
       <header class="letter-head">
         <h2 class="script">Csatlakozzatok hozzánk</h2>
@@ -661,7 +664,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 
   <section class="countdown wrap" aria-label="Visszaszámlálás" data-bar="#8c8b78">
-    <div class="countdown-card">
+    <div class="countdown-card handmade">
       <div class="timer">
         <div><strong id="t-days">000</strong><span>nap</span></div><i>:</i>
         <div><strong id="t-hours">00</strong><span>óra</span></div><i>:</i>
@@ -785,7 +788,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
 
     <div class="rsvp-inner">
-    <div class="card">
+    <div class="card handmade">
       <div id="form-view">
         <div class="card-head">
           <img class="sprig-press" src="images/botanical.webp" alt="">
@@ -895,6 +898,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 <footer class="paper wrap" data-bar="#efeadf">
   <div class="flowers" aria-hidden="true"><img class="press tl" src="images/botanical.webp" alt="" loading="lazy"><img class="press br" src="images/botanical.webp" alt="" loading="lazy"></div>
   <div class="lace-edge up" aria-hidden="true"></div>
+  <figure class="closing"><img src="images/closing.jpg" alt="Hanna és Balázs nevetve ölelkeznek a Duna-parton" loading="lazy"></figure>
   <span class="names">Hanna &amp; Balázs</span>
   <p class="typed">2027. augusztus 28. · Kunsági Major</p>
 </footer>
@@ -1185,7 +1189,7 @@ function drawCover() {
   const ch = cw * h / w;
   postcard.style.width = cw + "px";
   postcard.style.height = ch + "px";
-  postcard.style.transform = `translate(-50%, ${pv * 0.5}px)`;
+  postcard.style.transform = `translate(-50%, ${pv * 0.78}px)`;
   cover = { w, h, cw, ch, pv };
 }
 
@@ -1201,17 +1205,19 @@ function openInvite() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return revealPage();
   const { w, h, cw, ch } = cover;
   splash.classList.add("opening");
-  setTimeout(() => splash.classList.add("open"), 250);
+  setTimeout(() => splash.classList.add("open"), 200);
+  setTimeout(() => splash.classList.add("flap-back"), 760);
   setTimeout(() => {
-    splash.classList.add("flap-back");
+    postcard.style.transition = "transform 1.4s cubic-bezier(0.22, 0.75, 0.2, 1)";
     postcard.style.transform = `translate(-50%, ${h * 0.05}px)`;
-  }, 1050);
+  }, 950);
   setTimeout(() => {
     splash.classList.add("card-front");
     const scale = Math.max(w / cw, h / ch) * 1.06;
+    postcard.style.transition = "transform 1.3s cubic-bezier(0.65, 0, 0.25, 1)";
     postcard.style.transform = `translate(-50%, ${(h - ch) / 2}px) scale(${scale})`;
-  }, 2050);
-  setTimeout(revealPage, 2900);
+  }, 2150);
+  setTimeout(revealPage, 3350);
 }
 
 function tick() {
@@ -1267,6 +1273,148 @@ window.addEventListener("scroll", updateChrome, { passive: true });
 drawCover();
 tick();
 setInterval(tick, 1000);
+
+
+/* Handmade cotton paper with torn edges, painted behind each card */
+const PAD = 14;
+let paperTile = null;
+
+function seeded(seed) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+function makePaperTile() {
+  const size = 256;
+  const tile = document.createElement("canvas");
+  tile.width = size;
+  tile.height = size;
+  const ctx = tile.getContext("2d");
+  const img = ctx.createImageData(size, size);
+  const rand = seeded(11);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const i = (y * size + x) * 4;
+      let v = (rand() - 0.5) * 9;
+      if ((x + Math.floor(rand() * 1.4)) % 3 === 0) v -= 2.2;
+      if ((y + Math.floor(rand() * 1.4)) % 4 === 0) v -= 1.6;
+      img.data[i] = 248 + v;
+      img.data[i + 1] = 246 + v;
+      img.data[i + 2] = 240 + v;
+      img.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return tile;
+}
+
+function wave(rand) {
+  const parts = [0.018, 0.045, 0.11, 0.27].map(f => ({ f: f * (0.7 + rand() * 0.6), p: rand() * 6.3 }));
+  const weights = [1, 0.55, 0.3, 0.16];
+  return t => parts.reduce((sum, part, k) => sum + Math.sin(t * part.f + part.p) * weights[k], 0) / 2;
+}
+
+function paintPaper(card, seed) {
+  const canvas = card.querySelector(".paper-sheet");
+  const w = card.offsetWidth + PAD * 2;
+  const h = card.offsetHeight + PAD * 2;
+  if (w < 40 || h < 40) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const rand = seeded(seed);
+  const amp = 4.5;
+
+  const edge = [];
+  const side = (len, at) => {
+    const n = wave(rand);
+    for (let t = 0; t <= len; t += 2) {
+      let off = (n(t) + 1) * amp + rand() * 1.6;
+      if (rand() < 0.012) off += 3 + rand() * 4;
+      edge.push(at(t, off));
+    }
+  };
+  const iw = w - PAD * 2;
+  const ih = h - PAD * 2;
+  side(iw, (t, o) => [PAD + t, PAD + o - 2]);
+  side(ih, (t, o) => [w - PAD - o + 2, PAD + t]);
+  side(iw, (t, o) => [w - PAD - t, h - PAD - o + 2]);
+  side(ih, (t, o) => [PAD + o - 2, h - PAD - t]);
+
+  const outline = new Path2D();
+  edge.forEach(([x, y], i) => (i ? outline.lineTo(x, y) : outline.moveTo(x, y)));
+  outline.closePath();
+
+  ctx.clearRect(0, 0, w, h);
+  paperTile = paperTile || makePaperTile();
+  ctx.fillStyle = ctx.createPattern(paperTile, "repeat");
+  ctx.fill(outline);
+
+  ctx.save();
+  ctx.clip(outline);
+  for (let k = 0; k < 6; k++) {
+    const x = rand() * w;
+    const y = rand() * h;
+    const r = 80 + rand() * 220;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(214, 206, 186, 0.10)");
+    g.addColorStop(1, "rgba(214, 206, 186, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+  ctx.lineWidth = 9;
+  ctx.strokeStyle = "rgba(190, 182, 160, 0.10)";
+  ctx.stroke(outline);
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+  ctx.stroke(outline);
+  ctx.restore();
+
+  ctx.lineCap = "round";
+  for (let i = 0; i < edge.length; i++) {
+    if (rand() > 0.55) continue;
+    const [x, y] = edge[i];
+    const [ax, ay] = edge[Math.max(0, i - 1)];
+    const [bx, by] = edge[Math.min(edge.length - 1, i + 1)];
+    let nx = -(by - ay);
+    let ny = bx - ax;
+    const len = Math.hypot(nx, ny) || 1;
+    nx /= len;
+    ny /= len;
+    const cx = w / 2 - x;
+    const cy = h / 2 - y;
+    if (nx * cx + ny * cy > 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const l = 1 + rand() * 4.5;
+    const bend = (rand() - 0.5) * 1.4;
+    ctx.strokeStyle = `rgba(250, 248, 242, ${0.35 + rand() * 0.45})`;
+    ctx.lineWidth = 0.5 + rand() * 0.7;
+    ctx.beginPath();
+    ctx.moveTo(x - nx, y - ny);
+    ctx.lineTo(x + nx * l + ny * bend, y + ny * l - nx * bend);
+    ctx.stroke();
+  }
+}
+
+const paperCards = [...document.querySelectorAll(".handmade")];
+const paperObserver = new ResizeObserver(entries => {
+  for (const entry of entries) paintPaper(entry.target, 101 + paperCards.indexOf(entry.target) * 977);
+});
+paperCards.forEach(card => {
+  const sheet = document.createElement("canvas");
+  sheet.className = "paper-sheet";
+  sheet.setAttribute("aria-hidden", "true");
+  card.prepend(sheet);
+  paperObserver.observe(card);
+});
 
 renderGuests();
 if (saved || isClosed()) showDone(false);
