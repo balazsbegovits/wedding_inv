@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#25332a">
+<meta name="theme-color" content="#393f2c">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Hanna & Balázs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
 <link rel="preload" as="image" href="images/seal.webp">
 <link rel="preload" as="image" href="images/lace.webp">
 <link rel="preload" as="image" href="images/velvet.jpg">
@@ -30,6 +30,10 @@
   --line: rgba(52, 54, 45, 0.16);
   --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --hand: "Monsieur La Doulaise", "Pinyon Script", "Snell Roundhand", cursive;
+  --type: "Courier Prime", "Courier New", Courier, monospace;
+  --moss: #393f2c;
+  --ivory: #ebe6d9;
   --ui: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
@@ -110,7 +114,7 @@ p { margin: 0; }
   cursor: pointer;
   color: var(--beige);
   text-align: center;
-  background: #1e3022 url("images/velvet-dark.jpg");
+  background: #23271b url("images/velvet-dark.jpg");
   perspective: 1800px;
   transition: opacity 0.7s ease, visibility 0s linear 0.7s;
 }
@@ -144,11 +148,12 @@ p { margin: 0; }
 .postcard-face .names { position: relative; font-size: 5.4cqh; }
 .postcard-face .caps { font-size: 1.7cqh; letter-spacing: 0.24em; }
 .postcard-face .pc-date { font-size: 4.8cqh; font-weight: 300; line-height: 1.1; }
-.pocket { position: absolute; inset: 0; z-index: 2; background: #2a4a2e url("images/velvet.jpg"); filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.35)); }
+.pocket { position: absolute; inset: 0; z-index: 2; background: var(--moss) url("images/velvet.jpg"); filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.35)); }
 .pocket-folds { position: absolute; inset: 0; width: 100%; height: 100%; }
 .env-flap { position: absolute; top: 0; left: 0; right: 0; z-index: 3; transform-origin: top; transition: transform 0.85s ease-in-out; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45)); }
 .flap-velvet { position: absolute; inset: 0; background: url("images/velvet.jpg"); }
 .flap-velvet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.12)); }
+.lace-half { position: absolute; top: 0; left: 0; right: 0; }
 .flap-lace {
   position: absolute;
   top: 0;
@@ -159,6 +164,8 @@ p { margin: 0; }
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
 }
 .cover.open .env-flap { transform: rotateX(180deg); }
+.cover.opening .flap-lace { filter: none; }
+.env-flap { will-change: transform; }
 .cover.flap-back .env-flap { z-index: 0; opacity: 0; transition: transform 0.85s ease-in-out, opacity 0.3s ease; }
 .cover-text {
   position: absolute;
@@ -169,7 +176,7 @@ p { margin: 0; }
   transform: translate(-50%, -50%);
   transition: opacity 0.4s ease;
 }
-.cover-text .names { display: block; font-size: clamp(56px, 9vw, 104px); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+.cover-text .names { display: block; font-family: var(--hand); font-size: clamp(64px, 10vw, 124px); line-height: 1.25; color: var(--ivory); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
 .seal {
   position: absolute;
   z-index: 5;
@@ -181,20 +188,20 @@ p { margin: 0; }
   border: 0;
   background: url("images/seal.webp") center / contain no-repeat;
   cursor: pointer;
-  transform: translate(-50%, -50%) rotate(-4deg);
+  transform: translate(-50%, -38%) rotate(-4deg);
   filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.5));
   transition: transform 0.4s ease, opacity 0.4s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.cover:hover .seal { transform: translate(-50%, -50%) rotate(-4deg) scale(1.03); }
+.cover:hover .seal { transform: translate(-50%, -38%) rotate(-4deg) scale(1.03); }
 .seal:focus-visible { outline: 2px solid var(--beige); outline-offset: 6px; border-radius: 50%; }
-.cover-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); font-family: var(--ui); font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.4s ease; }
+.cover-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); font-family: var(--type); font-size: 15px; letter-spacing: 0.14em; color: var(--ivory); opacity: 0.8; transition: opacity 0.4s ease; }
 .cover.opening .cover-text, .cover.opening .cover-hint { opacity: 0; }
-.cover.opening .seal { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(1.25); }
+.cover.opening .seal { opacity: 0; transform: translate(-50%, -38%) rotate(-4deg) scale(1.25); }
 .cover.card-front .postcard { z-index: 6; }
 @media (max-aspect-ratio: 1 / 1) {
   .cover-text { top: calc(var(--tip) + (100% - var(--tip)) * 0.36); }
-  .cover-text .names { font-size: clamp(48px, 14vw, 74px); }
+  .cover-text .names { font-size: clamp(54px, 15vw, 82px); }
 }
 
 /* Painted hero */
@@ -224,6 +231,55 @@ p { margin: 0; }
 .oval-photo .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: ellipse(35.2% 37.9% at 50% 50%); }
 .oval-photo .frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(0.25) brightness(0.9) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.7)) drop-shadow(0 6px 10px rgba(52, 54, 45, 0.25)); }
 .signature { margin-top: 28px; font-size: clamp(42px, 6vw, 56px); color: var(--ink); }
+
+/* Welcome: the envelope's velvet and lace, with a typed letter on paper in the middle */
+.letter-band {
+  position: relative;
+  padding-block: clamp(110px, 13vw, 170px) clamp(80px, 11vw, 140px);
+  background: var(--moss) url("images/velvet.jpg");
+  text-align: center;
+}
+.band-lace {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: url("images/lace.webp") 0 0 / auto 100% repeat-x;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+}
+.letter {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 92px) clamp(22px, 7vw, 76px) clamp(44px, 7vw, 68px);
+  background: #f6f1e5 url("images/paper-grain.jpg");
+  background-blend-mode: multiply;
+  color: var(--ink);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25), 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  transform: rotate(-0.6deg);
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(120, 100, 60, 0.12) 100%);
+}
+.letter-seal { position: absolute; left: 50%; top: 0; width: clamp(84px, 12vw, 110px); transform: translate(-50%, -42%) rotate(-5deg); filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.4)); }
+.letter-head { display: grid; justify-items: center; gap: 10px; margin-bottom: clamp(28px, 5vw, 40px); }
+.letter-head .script { font-size: clamp(44px, 7vw, 62px); padding-inline: 0.2em; }
+.typed { font-family: var(--type); font-size: 15px; letter-spacing: 0.08em; color: var(--ink-soft); }
+.letter-text { display: grid; gap: 14px; max-width: 30em; margin: 0 auto; text-align: left; font-family: var(--type); font-size: 16px; line-height: 1.75; color: #3c3b33; }
+.letter-close { margin-top: 10px; }
+.letter .signature { margin-top: 6px; font-family: var(--hand); font-size: clamp(46px, 7vw, 64px); line-height: 1.3; color: var(--ink); }
+.letter .oval-photo { margin-bottom: clamp(28px, 5vw, 40px); }
+@media (max-width: 760px) {
+  .band-lace { height: 46px; }
+  .letter { transform: none; }
+  .letter-text { font-size: 15px; }
+  .letter .signature { font-size: 40px; }
+}
 
 /* Countdown band */
 .countdown {
@@ -536,8 +592,8 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   <div class="pocket" id="pocket"><svg class="pocket-folds" id="folds" preserveAspectRatio="none"></svg></div>
   <div class="env-flap" id="flap">
     <div class="flap-velvet" id="flap-velvet"></div>
-    <div class="flap-lace" id="lace-left"></div>
-    <div class="flap-lace" id="lace-right"></div>
+    <div class="lace-half" id="half-left"><div class="flap-lace" id="lace-left"></div></div>
+    <div class="lace-half" id="half-right"><div class="flap-lace" id="lace-right"></div></div>
   </div>
   <div class="cover-text">
     <span class="names" id="cover-names">Hanna &amp; Balázs</span>
@@ -560,23 +616,27 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
   </section>
 
-  <section class="section wrap" id="join" data-bar="#efeadf">
-    <div class="side left" aria-hidden="true"></div>
-    <div class="side right" aria-hidden="true"></div>
-    <div class="section-title">
-      <h2 class="script">Csatlakozzatok hozzánk</h2>
-      <p class="caps">ünnepeljük együtt az új fejezetet</p>
-    </div>
-    <div class="oval-photo">
-      <img class="photo" src="images/oval.jpg" alt="Hanna és Balázs kéz a kézben sétálnak egy régi ház előtt">
-      <img class="frame" src="images/lace-oval.webp" alt="">
-    </div>
-    <div class="prose">
-      <p>Tíz évvel ezelőtt kezdődött a közös történetünk. Most, a tizedik évfordulónkon, egy életre is igent mondunk egymásnak.</p>
-      <p>Ezt a napot azokkal szeretnénk tölteni, akik a legtöbbet jelentik nekünk: veletek.</p>
-      <p>Lent mindent megtaláltok, ami a nagy naphoz kell: a helyszínt, a tudnivalókat és a visszajelzést.</p>
-    </div>
-    <p class="signature script">Hanna &amp; Balázs</p>
+  <section class="letter-band wrap" id="join" data-bar="#393f2c">
+    <div class="band-lace" aria-hidden="true"></div>
+    <article class="letter">
+      <img class="letter-seal" src="images/seal.webp" alt="">
+      <header class="letter-head">
+        <h2 class="script">Csatlakozzatok hozzánk</h2>
+        <p class="typed">ünnepeljük együtt az új fejezetet</p>
+      </header>
+      <div class="oval-photo">
+        <img class="photo" src="images/oval.jpg" alt="Hanna és Balázs kéz a kézben sétálnak egy régi ház előtt">
+        <img class="frame" src="images/lace-oval.webp" alt="">
+      </div>
+      <div class="letter-text">
+        <p>Kedves Mindannyian!</p>
+        <p>Tíz évvel ezelőtt kezdődött a közös történetünk. Most, a tizedik évfordulónkon, egy életre is igent mondunk egymásnak.</p>
+        <p>Ezt a napot azokkal szeretnénk tölteni, akik a legtöbbet jelentik nekünk: veletek.</p>
+        <p>Lent mindent megtaláltok, ami a nagy naphoz kell: a helyszínt, a tudnivalókat és a visszajelzést.</p>
+        <p class="letter-close">Szeretettel,</p>
+      </div>
+      <p class="signature">Hanna &amp; Balázs</p>
+    </article>
   </section>
 
   <section class="countdown wrap" aria-label="Visszaszámlálás" data-bar="#8c8b78">
@@ -1057,6 +1117,8 @@ const flap = document.getElementById("flap");
 const flapVelvet = document.getElementById("flap-velvet");
 const laceLeft = document.getElementById("lace-left");
 const laceRight = document.getElementById("lace-right");
+const halfLeft = document.getElementById("half-left");
+const halfRight = document.getElementById("half-right");
 const pocket = document.getElementById("pocket");
 const folds = document.getElementById("folds");
 const postcard = document.getElementById("postcard");
@@ -1073,14 +1135,17 @@ function drawCover() {
   const ratio = portrait ? 0.42 : 0.56;
   const tip = h * ratio;
   const half = w / 2;
-  const laceH = w < 600 ? 64 : 104;
-  const round = Math.min(w, h) * 0.03;
+  const laceH = w < 600 ? 44 : 70;
   splash.style.setProperty("--tip", ratio * 100 + "%");
 
   flap.style.height = tip + "px";
-  const k = round / Math.hypot(half, tip);
-  flapVelvet.style.clipPath = `path("M0 0 H${w} L${half + half * k} ${tip - tip * k} Q${half} ${tip} ${half - half * k} ${tip - tip * k} Z")`;
-  const len = Math.hypot(half, tip) - round * 0.6;
+  flapVelvet.style.clipPath = `polygon(0 0, 100% 0, 50% ${tip}px)`;
+  const len = Math.hypot(half, tip) + laceH * 2;
+  const halfH = tip + laceH * 2 + "px";
+  halfLeft.style.height = halfH;
+  halfRight.style.height = halfH;
+  halfLeft.style.clipPath = `inset(0 ${w - half}px 0 0)`;
+  halfRight.style.clipPath = `inset(0 0 0 ${half}px)`;
   const angle = Math.atan2(tip, half) * 180 / Math.PI;
   laceLeft.style.cssText = `--lace-h:${laceH}px;width:${len}px;transform:rotate(${angle}deg)`;
   laceRight.style.cssText = `--lace-h:${laceH}px;width:${len}px;transform:translate(${w}px, 0) rotate(${180 - angle}deg) scaleY(-1)`;
