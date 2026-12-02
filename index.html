@@ -8,7 +8,7 @@
 <title>Hanna & Balázs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Great+Vibes&family=Parisienne&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
 <link rel="preload" as="image" href="images/seal.webp">
 <link rel="preload" as="image" href="images/lace.webp">
 <link rel="preload" as="image" href="images/velvet.jpg">
@@ -44,8 +44,7 @@ html { background: var(--forest); touch-action: manipulation; scroll-behavior: s
 html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
-  background: var(--paper) url("images/paper-grain.jpg");
-  background-blend-mode: multiply;
+  background: var(--moss) url("images/velvet.jpg") 0 0 / 1024px auto repeat;
   color: var(--ink);
   font-family: var(--display);
   font-size: 20px;
@@ -82,23 +81,14 @@ p { margin: 0; }
   filter: sepia(0.35) brightness(0.8) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.5));
 }
 
-.sprig-press { width: 92px; transform: rotate(-90deg); margin-block: -14px; }
 .typed { font-family: var(--type); font-size: 14px; letter-spacing: 0.08em; color: var(--ink-soft); }
 
-/* Paper sections: real lace hangs over the velvet where they meet, pressed flowers sit in the corners */
+/* Paper sections: real lace hangs over the velvet where they meet */
 .paper { position: relative; z-index: 1; background: var(--paper) url("images/paper-grain.jpg"); background-blend-mode: multiply; }
-.flowers { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.press { position: absolute; width: clamp(170px, 24vw, 340px); }
-.press.tl { left: -3%; top: -40px; transform: rotate(-12deg); }
-.press.tr { right: -3%; top: -40px; transform: scaleX(-1) rotate(-14deg); }
-.press.bl { left: -3%; bottom: -50px; transform: scaleY(-1) rotate(8deg); }
-.press.br { right: -3%; bottom: -50px; transform: rotate(168deg); }
-.press.mr { right: -5%; top: 46%; width: clamp(140px, 18vw, 260px); transform: rotate(-100deg); }
-.press.ml { left: -5%; top: 72%; width: clamp(140px, 18vw, 260px); transform: rotate(80deg); }
 .lace-edge { position: absolute; left: 0; right: 0; z-index: 2; height: 62px; pointer-events: none; background: url("images/lace.webp") 0 0 / auto 100% repeat-x; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35)); }
 .lace-edge.up { top: -61px; transform: scaleY(-1); }
 .lace-edge.down { bottom: -61px; }
-.velvet-gap { height: clamp(150px, 15vw, 200px); background: var(--moss) url("images/velvet.jpg"); }
+.velvet-gap { height: clamp(150px, 15vw, 200px); }
 
 /* Custom scroll indicator that sits over the page instead of a white strip */
 .scroll-thumb {
@@ -121,6 +111,7 @@ p { margin: 0; }
 /* Cover: the screen is a green velvet envelope, lace on the flap, sealed with crimson wax */
 .cover {
   --tip: 56%;
+  background-size: 1024px auto !important;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -191,7 +182,7 @@ p { margin: 0; }
   transform: translate(-50%, -50%);
   transition: opacity 0.4s ease;
 }
-.cover-text .names { display: block; font-family: var(--hand); font-size: clamp(64px, 10vw, 124px); line-height: 1.25; color: var(--ivory); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
+.cover-text .names { display: block; font-family: "Parisienne", "Great Vibes", cursive; font-size: clamp(54px, 8vw, 100px); line-height: 1.3; letter-spacing: 0.01em; color: var(--ivory); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
 .seal {
   position: absolute;
   z-index: 5;
@@ -213,12 +204,14 @@ p { margin: 0; }
 .cover-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); font-family: var(--type); font-size: 15px; letter-spacing: 0.14em; color: var(--ivory); opacity: 0.8; transition: opacity 0.4s ease; }
 .cover.opening .cover-text, .cover.opening .cover-hint { opacity: 0; }
 .cover.opening .seal { opacity: 0; transform: translate(-50%, -38%) rotate(-4deg) scale(1.25); }
-.pocket, .env-inside { transition: opacity 1s ease; }
-.cover.card-front .pocket, .cover.card-front .env-inside { opacity: 0; }
+.cover.dissolve { opacity: 0; pointer-events: none; transition: opacity 1.3s cubic-bezier(0.5, 0, 0.3, 1) 0.35s; }
+.cover.gone.dissolve { transition: none; }
+.hero-inner { transform: scale(0.97); opacity: 0.6; transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.4s ease; }
+.hero.settle .hero-inner, body:not(.locked) .hero-inner { transform: none; opacity: 1; }
 .postcard { will-change: transform; }
 @media (max-aspect-ratio: 1 / 1) {
   .cover-text { top: calc(var(--tip) + (100% - var(--tip)) * 0.36); }
-  .cover-text .names { font-size: clamp(54px, 15vw, 82px); }
+  .cover-text .names { font-size: clamp(46px, 12.5vw, 68px); }
 }
 
 /* Painted hero */
@@ -253,7 +246,6 @@ p { margin: 0; }
 .letter-band {
   position: relative;
   padding-block: clamp(110px, 13vw, 170px) clamp(80px, 11vw, 140px);
-  background: var(--moss) url("images/velvet.jpg");
   text-align: center;
 }
 .band-lace {
@@ -291,10 +283,6 @@ p { margin: 0; }
   .letter .signature { font-size: 40px; }
 }
 
-/* Handmade cotton paper: the sheet is painted on a canvas behind each card */
-.handmade { position: relative; isolation: isolate; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-.paper-sheet { position: absolute; left: -14px; top: -14px; z-index: -1; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22)) drop-shadow(0 22px 26px rgba(0, 0, 0, 0.38)); }
-
 /* Countdown band */
 .countdown {
   padding-block: clamp(80px, 14vw, 150px);
@@ -311,27 +299,12 @@ p { margin: 0; }
 .countdown-card p { margin-top: 14px; font-style: italic; color: var(--ink-soft); }
 
 /* Story: ten polaroids, one per year, none covering another */
-.polaroids {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(28px, 3.4vw, 44px) clamp(22px, 2.6vw, 36px);
-  max-width: 1180px;
-  margin: 0 auto clamp(40px, 6vw, 64px);
-  align-items: start;
-}
-.polaroid { margin: 0; padding: 10px 10px 0; background: #fdfbf6; box-shadow: 0 14px 28px -14px rgba(30, 38, 30, 0.5), 0 1px 2px rgba(30, 38, 30, 0.2); transform: rotate(var(--r, 0deg)) translateY(var(--y, 0)); }
-.polaroid img { width: 100%; height: auto; }
-.polaroid figcaption { padding-block: 8px 10px; font-family: var(--script); font-size: 30px; line-height: 1.1; }
-.polaroid:nth-child(1) { --r: -2.5deg; }
-.polaroid:nth-child(2) { --r: 2deg; --y: 22px; }
-.polaroid:nth-child(3) { --r: -1.5deg; }
-.polaroid:nth-child(4) { --r: 2.5deg; --y: 18px; }
-.polaroid:nth-child(5) { --r: -2deg; }
-.polaroid:nth-child(6) { --r: 1.5deg; }
-.polaroid:nth-child(7) { --r: -2.5deg; --y: 20px; }
-.polaroid:nth-child(8) { --r: 2deg; }
-.polaroid:nth-child(9) { --r: -1.5deg; --y: 16px; }
-.polaroid:nth-child(10) { --r: 2.5deg; }
+.story-ovals { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 4vw, 56px); margin: 0 auto clamp(36px, 6vw, 56px); }
+.story-oval { position: relative; margin: 0; width: clamp(250px, 32vw, 390px); aspect-ratio: 760 / 940; }
+.story-oval:nth-child(1) { transform: rotate(-3deg); }
+.story-oval:nth-child(2) { transform: rotate(3deg) translateY(34px); }
+.story-oval .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: ellipse(35.2% 37.9% at 50% 50%); }
+.story-oval .frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(0.25) brightness(0.9) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.7)) drop-shadow(0 6px 10px rgba(52, 54, 45, 0.25)); }
 
 /* Info blocks on paper */
 .info-block + .info-block { margin-top: clamp(72px, 11vw, 112px); }
@@ -377,8 +350,8 @@ p { margin: 0; }
 .venue .btn { justify-self: start; margin-top: 6px; }
 
 /* RSVP: tree photo fills the right side, the card overlaps its left edge */
-.rsvp { position: relative; isolation: isolate; padding-block: clamp(110px, 12vw, 160px) clamp(80px, 10vw, 140px); background: var(--moss) url("images/velvet.jpg"); }
-.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; background: var(--moss); }
+.rsvp { position: relative; isolation: isolate; padding-block: clamp(110px, 12vw, 160px) clamp(80px, 10vw, 140px); }
+.rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; }
 .rsvp-bg picture { display: block; position: sticky; top: 0; height: 100vh; }
 .rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 40%; }
 .rsvp-inner { position: relative; margin-left: clamp(0px, 5vw, 96px); }
@@ -445,7 +418,7 @@ select {
 .summary dd { margin: 0; font-size: 20px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* Questions */
-.faq { background: var(--moss) url("images/velvet.jpg"); color: var(--ivory); }
+.faq { color: var(--ivory); }
 .faq .section-title .caps { color: var(--ivory); opacity: 0.8; }
 .faq .section-title .script { color: var(--ivory); }
 .faq-list { max-width: 720px; margin: 0 auto; text-align: left; border-top: 1px solid rgba(248, 244, 234, 0.4); }
@@ -459,8 +432,6 @@ select {
 footer { position: relative; isolation: isolate; padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 10px; text-align: center; }
 footer .names { font-size: 52px; padding-inline: 0.2em; }
 footer.paper { padding-top: clamp(90px, 10vw, 130px); }
-.closing { margin: 0 0 6px; width: min(440px, 80vw); }
-.closing img { width: 100%; height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
 footer .caps { font-size: 13px; color: var(--ink-soft); }
 
 .btn:focus-visible, .chip input:focus-visible + span, .stepper button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, .link-btn:focus-visible {
@@ -468,25 +439,14 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   outline-offset: 3px;
 }
 
-@media (max-width: 1000px) {
-  .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
-  .press { width: 104px; }
-  .press.tl, .press.tr { top: -30px; }
-  .press.bl, .press.br { bottom: -34px; }
   .section.paper { padding-block: 130px; }
   footer.paper { padding-block: 120px calc(120px + env(safe-area-inset-bottom, 0px)); }
-  .press.mr, .press.ml { display: none; }
   .lace-edge { height: 42px; }
   .lace-edge.up { top: -41px; }
   .lace-edge.down { bottom: -41px; }
-  .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
-  .polaroid { padding: 7px 7px 0; }
-  .polaroid figcaption { font-size: 24px; padding-block: 4px 6px; }
-  .polaroid:nth-child(n) { --y: 0; }
-  .polaroid:nth-child(4n + 2), .polaroid:nth-child(4n + 3) { --y: 14px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .story-oval:nth-child(2) { transform: rotate(3deg); }
   .map-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .venue .btn { justify-self: center; }
   .rsvp { padding-top: 0; }
@@ -502,7 +462,8 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cover, .env-flap, .postcard, .seal, .btn, .chip span { transition: none; }
+  .cover, .env-flap, .postcard, .seal, .btn, .chip span, .hero-inner { transition: none; }
+  .hero-inner { transform: none; opacity: 1; }
 }
 </style>
 </head>
@@ -642,7 +603,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 
   <section class="letter-band wrap" id="join" data-bar="#393f2c">
     <div class="band-lace" aria-hidden="true"></div>
-    <article class="letter handmade">
+    <article class="letter">
       <img class="letter-seal" src="images/seal.webp" alt="">
       <header class="letter-head">
         <h2 class="script">Csatlakozzatok hozzánk</h2>
@@ -664,7 +625,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 
   <section class="countdown wrap" aria-label="Visszaszámlálás" data-bar="#8c8b78">
-    <div class="countdown-card handmade">
+    <div class="countdown-card">
       <div class="timer">
         <div><strong id="t-days">000</strong><span>nap</span></div><i>:</i>
         <div><strong id="t-hours">00</strong><span>óra</span></div><i>:</i>
@@ -676,23 +637,14 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   </section>
 
   <section class="section paper wrap" id="story" data-bar="#efeadf">
-    <div class="flowers" aria-hidden="true"><img class="press tr" src="images/botanical.webp" alt="" loading="lazy"><img class="press bl" src="images/botanical.webp" alt="" loading="lazy"></div>
     <div class="lace-edge down" aria-hidden="true"></div>
     <div class="section-title">
       <h2 class="script">Történetünk</h2>
-      <p class="caps">tíz év, tíz pillanat</p>
+      <p class="caps">tíz év együtt</p>
     </div>
-    <div class="polaroids">
-      <figure class="polaroid"><img src="images/story-2017.jpg" alt="Csók a Sziget fesztivál bejáratánál" loading="lazy"><figcaption>2017</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2018.jpg" alt="Ősszel egy kőkorlátnál" loading="lazy"><figcaption>2018</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2019.jpg" alt="Ölelés a havas hegyekben" loading="lazy"><figcaption>2019</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2020.jpg" alt="Együtt egy napsütéses lépcsőn" loading="lazy"><figcaption>2020</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2021.jpg" alt="Csók egy üres, új lakásban" loading="lazy"><figcaption>2021</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2022.jpg" alt="Csók egy görög kis utcában" loading="lazy"><figcaption>2022</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2023.jpg" alt="A szélmalmok előtt" loading="lazy"><figcaption>2023</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2024.jpg" alt="Egy kék kapuban, pálmafák előtt" loading="lazy"><figcaption>2024</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2025.jpg" alt="Nevetve ölelkeznek a Duna-parton" loading="lazy"><figcaption>2025</figcaption></figure>
-      <figure class="polaroid"><img src="images/story-2026.jpg" alt="Csók a régi oszlopok mellett" loading="lazy"><figcaption>2026</figcaption></figure>
+    <div class="story-ovals">
+      <figure class="story-oval"><img class="photo" src="images/story-a.jpg" alt="Hanna és Balázs nevetve ölelkeznek a Duna-parton" loading="lazy"><img class="frame" src="images/lace-oval.webp" alt=""></figure>
+      <figure class="story-oval"><img class="photo" src="images/story-b.jpg" alt="Összekulcsolt kezek, gyűrűvel" loading="lazy"><img class="frame" src="images/lace-oval.webp" alt=""></figure>
     </div>
     <div class="prose">
       <p>Tíz év közös nevetés, kaland és rengeteg emlék van mögöttünk. Idén nyáron a következő fejezetet kezdjük el, és szeretnénk, ha ott lennétek mellettünk.</p>
@@ -702,7 +654,6 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   <div class="velvet-gap" data-bar="#393f2c"></div>
 
   <section class="section paper wrap" id="info" data-bar="#efeadf">
-    <div class="flowers" aria-hidden="true"><img class="press tl" src="images/botanical.webp" alt="" loading="lazy"><img class="press mr" src="images/botanical.webp" alt="" loading="lazy"><img class="press ml" src="images/botanical.webp" alt="" loading="lazy"><img class="press br" src="images/botanical.webp" alt="" loading="lazy"></div>
     <div class="lace-edge up" aria-hidden="true"></div>
     <div class="lace-edge down" aria-hidden="true"></div>
     <div class="info-block">
@@ -788,10 +739,9 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
 
     <div class="rsvp-inner">
-    <div class="card handmade">
+    <div class="card">
       <div id="form-view">
         <div class="card-head">
-          <img class="sprig-press" src="images/botanical.webp" alt="">
           <h2>Visszajelzés</h2>
           <p>Családonként egy kitöltés elég.</p>
         </div>
@@ -856,7 +806,6 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
       </div>
 
       <div class="done" id="done-view" hidden>
-        <img class="sprig-press" src="images/botanical.webp" alt="">
         <h2 id="done-title"></h2>
         <p id="done-text"></p>
         <dl class="summary" id="summary"></dl>
@@ -896,9 +845,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 </main>
 
 <footer class="paper wrap" data-bar="#efeadf">
-  <div class="flowers" aria-hidden="true"><img class="press tl" src="images/botanical.webp" alt="" loading="lazy"><img class="press br" src="images/botanical.webp" alt="" loading="lazy"></div>
   <div class="lace-edge up" aria-hidden="true"></div>
-  <figure class="closing"><img src="images/closing.jpg" alt="Hanna és Balázs nevetve ölelkeznek a Duna-parton" loading="lazy"></figure>
   <span class="names">Hanna &amp; Balázs</span>
   <p class="typed">2027. augusztus 28. · Kunsági Major</p>
 </footer>
@@ -1147,6 +1094,7 @@ const halfRight = document.getElementById("half-right");
 const pocket = document.getElementById("pocket");
 const folds = document.getElementById("folds");
 const postcard = document.getElementById("postcard");
+const hero = document.querySelector(".hero");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const thumb = document.getElementById("scroll-thumb");
 const WEDDING = new Date("2027-08-28T00:00:00+02:00");
@@ -1212,12 +1160,13 @@ function openInvite() {
     postcard.style.transform = `translate(-50%, ${h * 0.05}px)`;
   }, 950);
   setTimeout(() => {
-    splash.classList.add("card-front");
-    const scale = Math.max(w / cw, h / ch) * 1.06;
-    postcard.style.transition = "transform 1.3s cubic-bezier(0.65, 0, 0.25, 1)";
+    hero.classList.add("settle");
+    const scale = Math.max(w / cw, h / ch) * 1.05;
+    postcard.style.transition = "transform 1.7s cubic-bezier(0.45, 0, 0.2, 1)";
     postcard.style.transform = `translate(-50%, ${(h - ch) / 2}px) scale(${scale})`;
-  }, 2150);
-  setTimeout(revealPage, 3350);
+    splash.classList.add("dissolve");
+  }, 2100);
+  setTimeout(revealPage, 3700);
 }
 
 function tick() {
@@ -1274,147 +1223,6 @@ drawCover();
 tick();
 setInterval(tick, 1000);
 
-
-/* Handmade cotton paper with torn edges, painted behind each card */
-const PAD = 14;
-let paperTile = null;
-
-function seeded(seed) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-}
-
-function makePaperTile() {
-  const size = 256;
-  const tile = document.createElement("canvas");
-  tile.width = size;
-  tile.height = size;
-  const ctx = tile.getContext("2d");
-  const img = ctx.createImageData(size, size);
-  const rand = seeded(11);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const i = (y * size + x) * 4;
-      let v = (rand() - 0.5) * 9;
-      if ((x + Math.floor(rand() * 1.4)) % 3 === 0) v -= 2.2;
-      if ((y + Math.floor(rand() * 1.4)) % 4 === 0) v -= 1.6;
-      img.data[i] = 248 + v;
-      img.data[i + 1] = 246 + v;
-      img.data[i + 2] = 240 + v;
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  return tile;
-}
-
-function wave(rand) {
-  const parts = [0.018, 0.045, 0.11, 0.27].map(f => ({ f: f * (0.7 + rand() * 0.6), p: rand() * 6.3 }));
-  const weights = [1, 0.55, 0.3, 0.16];
-  return t => parts.reduce((sum, part, k) => sum + Math.sin(t * part.f + part.p) * weights[k], 0) / 2;
-}
-
-function paintPaper(card, seed) {
-  const canvas = card.querySelector(".paper-sheet");
-  const w = card.offsetWidth + PAD * 2;
-  const h = card.offsetHeight + PAD * 2;
-  if (w < 40 || h < 40) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
-  canvas.style.width = w + "px";
-  canvas.style.height = h + "px";
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const rand = seeded(seed);
-  const amp = 4.5;
-
-  const edge = [];
-  const side = (len, at) => {
-    const n = wave(rand);
-    for (let t = 0; t <= len; t += 2) {
-      let off = (n(t) + 1) * amp + rand() * 1.6;
-      if (rand() < 0.012) off += 3 + rand() * 4;
-      edge.push(at(t, off));
-    }
-  };
-  const iw = w - PAD * 2;
-  const ih = h - PAD * 2;
-  side(iw, (t, o) => [PAD + t, PAD + o - 2]);
-  side(ih, (t, o) => [w - PAD - o + 2, PAD + t]);
-  side(iw, (t, o) => [w - PAD - t, h - PAD - o + 2]);
-  side(ih, (t, o) => [PAD + o - 2, h - PAD - t]);
-
-  const outline = new Path2D();
-  edge.forEach(([x, y], i) => (i ? outline.lineTo(x, y) : outline.moveTo(x, y)));
-  outline.closePath();
-
-  ctx.clearRect(0, 0, w, h);
-  paperTile = paperTile || makePaperTile();
-  ctx.fillStyle = ctx.createPattern(paperTile, "repeat");
-  ctx.fill(outline);
-
-  ctx.save();
-  ctx.clip(outline);
-  for (let k = 0; k < 6; k++) {
-    const x = rand() * w;
-    const y = rand() * h;
-    const r = 80 + rand() * 220;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, "rgba(214, 206, 186, 0.10)");
-    g.addColorStop(1, "rgba(214, 206, 186, 0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-  }
-  ctx.lineWidth = 9;
-  ctx.strokeStyle = "rgba(190, 182, 160, 0.10)";
-  ctx.stroke(outline);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
-  ctx.stroke(outline);
-  ctx.restore();
-
-  ctx.lineCap = "round";
-  for (let i = 0; i < edge.length; i++) {
-    if (rand() > 0.55) continue;
-    const [x, y] = edge[i];
-    const [ax, ay] = edge[Math.max(0, i - 1)];
-    const [bx, by] = edge[Math.min(edge.length - 1, i + 1)];
-    let nx = -(by - ay);
-    let ny = bx - ax;
-    const len = Math.hypot(nx, ny) || 1;
-    nx /= len;
-    ny /= len;
-    const cx = w / 2 - x;
-    const cy = h / 2 - y;
-    if (nx * cx + ny * cy > 0) {
-      nx = -nx;
-      ny = -ny;
-    }
-    const l = 1 + rand() * 4.5;
-    const bend = (rand() - 0.5) * 1.4;
-    ctx.strokeStyle = `rgba(250, 248, 242, ${0.35 + rand() * 0.45})`;
-    ctx.lineWidth = 0.5 + rand() * 0.7;
-    ctx.beginPath();
-    ctx.moveTo(x - nx, y - ny);
-    ctx.lineTo(x + nx * l + ny * bend, y + ny * l - nx * bend);
-    ctx.stroke();
-  }
-}
-
-const paperCards = [...document.querySelectorAll(".handmade")];
-const paperObserver = new ResizeObserver(entries => {
-  for (const entry of entries) paintPaper(entry.target, 101 + paperCards.indexOf(entry.target) * 977);
-});
-paperCards.forEach(card => {
-  const sheet = document.createElement("canvas");
-  sheet.className = "paper-sheet";
-  sheet.setAttribute("aria-hidden", "true");
-  card.prepend(sheet);
-  paperObserver.observe(card);
-});
 
 renderGuests();
 if (saved || isClosed()) showDone(false);
