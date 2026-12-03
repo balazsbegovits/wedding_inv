@@ -8,7 +8,7 @@
 <title>Hanna & Balázs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Great+Vibes&family=Parisienne&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Courier+Prime:ital@0;1&display=swap">
 <link rel="preload" as="image" href="images/seal.webp">
 <link rel="preload" as="image" href="images/lace.webp">
 <link rel="preload" as="image" href="images/velvet.jpg">
@@ -182,7 +182,7 @@ p { margin: 0; }
   transform: translate(-50%, -50%);
   transition: opacity 0.4s ease;
 }
-.cover-text .names { display: block; font-family: "Parisienne", "Great Vibes", cursive; font-size: clamp(54px, 8vw, 100px); line-height: 1.3; letter-spacing: 0.01em; color: var(--ivory); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
+.cover-text .names { display: block; font-family: var(--hand); font-size: clamp(64px, 10vw, 124px); line-height: 1.25; color: var(--ivory); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
 .seal {
   position: absolute;
   z-index: 5;
@@ -204,14 +204,15 @@ p { margin: 0; }
 .cover-hint { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); font-family: var(--type); font-size: 15px; letter-spacing: 0.14em; color: var(--ivory); opacity: 0.8; transition: opacity 0.4s ease; }
 .cover.opening .cover-text, .cover.opening .cover-hint { opacity: 0; }
 .cover.opening .seal { opacity: 0; transform: translate(-50%, -38%) rotate(-4deg) scale(1.25); }
-.cover.dissolve { opacity: 0; pointer-events: none; transition: opacity 1.3s cubic-bezier(0.5, 0, 0.3, 1) 0.35s; }
+.cover.dissolve { opacity: 0; pointer-events: none; transition: opacity 1s cubic-bezier(0.4, 0, 0.6, 1) 0.1s; }
 .cover.gone.dissolve { transition: none; }
 .hero-inner { transform: scale(0.97); opacity: 0.6; transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.4s ease; }
 .hero.settle .hero-inner, body:not(.locked) .hero-inner { transform: none; opacity: 1; }
 .postcard { will-change: transform; }
+.cover.card-front .postcard { z-index: 6; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55); }
 @media (max-aspect-ratio: 1 / 1) {
   .cover-text { top: calc(var(--tip) + (100% - var(--tip)) * 0.36); }
-  .cover-text .names { font-size: clamp(46px, 12.5vw, 68px); }
+  .cover-text .names { font-size: clamp(54px, 15vw, 82px); }
 }
 
 /* Painted hero */
@@ -274,7 +275,7 @@ p { margin: 0; }
 .typed { font-family: var(--type); font-size: 15px; letter-spacing: 0.08em; color: var(--ink-soft); }
 .letter-text { display: grid; gap: 14px; max-width: 30em; margin: 0 auto; text-align: left; font-family: var(--type); font-size: 16px; line-height: 1.75; color: #3c3b33; }
 .letter-close { margin-top: 10px; }
-.letter .signature { margin-top: 6px; font-family: var(--script); font-size: clamp(46px, 7vw, 64px); line-height: 1.3; color: var(--ink); }
+.letter .signature { margin-top: 6px; font-family: var(--hand); font-size: clamp(50px, 8vw, 72px); line-height: 1.3; color: var(--ink); }
 .letter .oval-photo { margin-bottom: clamp(28px, 5vw, 40px); }
 @media (max-width: 760px) {
   .band-lace { height: 46px; }
@@ -282,6 +283,10 @@ p { margin: 0; }
   .letter-text { font-size: 15px; }
   .letter .signature { font-size: 40px; }
 }
+
+/* The forest painting returns behind the travel card */
+.forest-band { padding-block: clamp(120px, 14vw, 170px); background: linear-gradient(rgba(243, 239, 228, 0.25), rgba(243, 239, 228, 0.25)), url("images/painting.jpg") center 35% / cover; }
+.forest-card { max-width: 1040px; margin: 0 auto; padding: clamp(44px, 6vw, 72px) clamp(20px, 5vw, 64px); background: var(--card); text-align: center; box-shadow: 0 24px 60px -28px rgba(30, 38, 30, 0.65); }
 
 /* Countdown band */
 .countdown {
@@ -430,7 +435,7 @@ select {
 .faq details p { padding-bottom: 20px; opacity: 0.94; }
 
 footer { position: relative; isolation: isolate; padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 10px; text-align: center; }
-footer .names { font-size: 52px; padding-inline: 0.2em; }
+footer .names { font-family: var(--hand); font-size: 64px; line-height: 1.3; padding-inline: 0.2em; }
 footer.paper { padding-top: clamp(90px, 10vw, 130px); }
 footer .caps { font-size: 13px; color: var(--ink-soft); }
 
@@ -666,7 +671,13 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
         <div class="fact"><svg class="icon"><use href="#i-bed"/></svg><h3>Szállás</h3><p>A helyszínen,<br>mindenkinek biztosítjuk</p></div>
       </div>
     </div>
+  </section>
 
+  <div class="velvet-gap" data-bar="#393f2c"></div>
+
+  <section class="section paper wrap" id="dress" data-bar="#efeadf">
+    <div class="lace-edge up" aria-hidden="true"></div>
+    <div class="lace-edge down" aria-hidden="true"></div>
     <div class="info-block">
       <div class="section-title">
         <h2 class="script">Dress code</h2>
@@ -687,30 +698,38 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
         <p class="wink">A fehér a menyasszonyé, a fekete túl komoly egy nyári kerti partihoz, a pirosat pedig hagyjuk meg a pipacsoknak.</p>
       </div>
     </div>
+  </section>
 
-    <div class="info-block">
-      <div class="section-title">
-        <h2 class="script">Utazás és szállás</h2>
-        <p class="caps">hogyan juttok el hozzánk</p>
-      </div>
-      <div class="map-grid">
-        <iframe class="map-frame" title="Kunsági Major a térképen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076&amp;output=embed"></iframe>
-        <div class="venue">
-          <p class="typed">a helyszín</p>
-          <h3>Kunsági Major</h3>
-          <p>6041 Kerekegyháza, Kunpuszta 76.<br>Budapesttől kb. 80 km-re, Kecskeméttől 25 km-re, a Kiskunsági Nemzeti Park szomszédságában.</p>
-          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076" target="_blank" rel="noopener">Útvonaltervezés</a>
+  <section class="forest-band wrap" id="travel" data-bar="#5b5a45">
+    <div class="forest-card">
+      <div class="info-block">
+        <div class="section-title">
+          <h2 class="script">Utazás és szállás</h2>
+          <p class="caps">hogyan juttok el hozzánk</p>
         </div>
+        <div class="map-grid">
+          <iframe class="map-frame" title="Kunsági Major a térképen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076&amp;output=embed"></iframe>
+          <div class="venue">
+            <p class="typed">a helyszín</p>
+            <h3>Kunsági Major</h3>
+            <p>6041 Kerekegyháza, Kunpuszta 76.<br>Budapesttől kb. 80 km-re, Kecskeméttől 25 km-re, a Kiskunsági Nemzeti Park szomszédságában.</p>
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kuns%C3%A1gi%20Major%2C%20Kerekegyh%C3%A1za%2C%20Kunpuszta%2076" target="_blank" rel="noopener">Útvonaltervezés</a>
+          </div>
+        </div>
+        <ul class="practical">
+          <li><svg class="icon"><use href="#i-parking"/></svg><div><strong>Parkolás</strong><span>A helyszínen tudtok parkolni.</span></div></li>
+          <li><svg class="icon"><use href="#i-bed"/></svg><div><strong>Szállás</strong><span>Mindenkinek biztosítjuk a szállást a helyszínen.</span></div></li>
+          <li><svg class="icon"><use href="#i-pool"/></svg><div><strong>Medence</strong><span>Lesz medence is, hozzatok fürdőruhát!</span></div></li>
+          <li><svg class="icon"><use href="#i-walk"/></svg><div><strong>Minden egy helyen</strong><span>Minden sétatávolságon belül van.</span></div></li>
+          <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom és lovaskocsi</strong><span>A templomi szertartás és a lovaskocsizás is a nap része.</span></div></li>
+        </ul>
       </div>
-      <ul class="practical">
-        <li><svg class="icon"><use href="#i-parking"/></svg><div><strong>Parkolás</strong><span>A helyszínen tudtok parkolni.</span></div></li>
-        <li><svg class="icon"><use href="#i-bed"/></svg><div><strong>Szállás</strong><span>Mindenkinek biztosítjuk a szállást a helyszínen.</span></div></li>
-        <li><svg class="icon"><use href="#i-pool"/></svg><div><strong>Medence</strong><span>Lesz medence is, hozzatok fürdőruhát!</span></div></li>
-        <li><svg class="icon"><use href="#i-walk"/></svg><div><strong>Minden egy helyen</strong><span>Minden sétatávolságon belül van.</span></div></li>
-        <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom és lovaskocsi</strong><span>A templomi szertartás és a lovaskocsizás is a nap része.</span></div></li>
-      </ul>
     </div>
+  </section>
 
+  <section class="section paper wrap" id="program" data-bar="#efeadf">
+    <div class="lace-edge up" aria-hidden="true"></div>
+    <div class="lace-edge down" aria-hidden="true"></div>
     <div class="info-block">
       <div class="section-title">
         <h2 class="script">A nap programja</h2>
@@ -1133,7 +1152,7 @@ function drawCover() {
     `<path d="M0 ${h} L${half} ${fy} L${w} ${h}" fill="rgba(0,0,0,0.06)" stroke="rgba(0,0,0,0.4)" stroke-width="1.2"/>` +
     `<path d="M0 ${h + 1.5} L${half} ${fy + 1.5} L${w} ${h + 1.5}" fill="none" stroke="rgba(255,255,255,0.10)"/>`;
 
-  const cw = portrait ? w * 0.66 : w * 0.4;
+  const cw = portrait ? w * 0.56 : w * 0.4;
   const ch = cw * h / w;
   postcard.style.width = cw + "px";
   postcard.style.height = ch + "px";
@@ -1156,17 +1175,22 @@ function openInvite() {
   setTimeout(() => splash.classList.add("open"), 200);
   setTimeout(() => splash.classList.add("flap-back"), 760);
   setTimeout(() => {
-    postcard.style.transition = "transform 1.4s cubic-bezier(0.22, 0.75, 0.2, 1)";
-    postcard.style.transform = `translate(-50%, ${h * 0.05}px)`;
+    postcard.style.transition = "transform 1.2s cubic-bezier(0.3, 0.6, 0.25, 1)";
+    postcard.style.transform = `translate(-50%, ${Math.max(cover.pv - ch * 0.88, -ch * 0.2)}px)`;
   }, 950);
+  setTimeout(() => {
+    splash.classList.add("card-front");
+    postcard.style.transition = "transform 1.1s cubic-bezier(0.4, 0, 0.2, 1)";
+    postcard.style.transform = `translate(-50%, ${(h - ch) / 2}px) scale(1.12)`;
+  }, 2200);
   setTimeout(() => {
     hero.classList.add("settle");
     const scale = Math.max(w / cw, h / ch) * 1.05;
-    postcard.style.transition = "transform 1.7s cubic-bezier(0.45, 0, 0.2, 1)";
+    postcard.style.transition = "transform 1.6s cubic-bezier(0.45, 0, 0.2, 1)";
     postcard.style.transform = `translate(-50%, ${(h - ch) / 2}px) scale(${scale})`;
     splash.classList.add("dissolve");
-  }, 2100);
-  setTimeout(revealPage, 3700);
+  }, 3500);
+  setTimeout(revealPage, 5000);
 }
 
 function tick() {
