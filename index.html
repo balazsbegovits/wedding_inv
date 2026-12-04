@@ -318,6 +318,9 @@ p { margin: 0; }
 .fact .icon { width: 76px; height: 76px; color: var(--sage-deep); }
 .fact h3 { font-family: var(--type); font-weight: 400; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
 .fact p { color: var(--ink-soft); line-height: 1.45; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 0 0 30px; }
+.swatch { display: grid; justify-items: center; gap: 8px; font-family: var(--type); font-size: 12px; letter-spacing: 0.12em; color: var(--ink-soft); }
+.swatch i { width: 54px; height: 54px; box-shadow: inset 0 0 0 1px rgba(52, 54, 45, 0.1), 0 4px 10px -6px rgba(30, 38, 30, 0.5); }
 .wink { margin-top: 22px; font-style: italic; }
 .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: 0 auto; align-items: center; text-align: left; }
 .map-frame { width: 100%; aspect-ratio: 4 / 3; border: 8px solid #fdfbf6; filter: sepia(0.15); box-shadow: 0 14px 30px -18px rgba(30, 38, 30, 0.55); background: var(--paper-deep); }
@@ -595,10 +598,12 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     <path d="M10 56c6-3 14-3 22-1s16 1 22-2"/>
   </symbol>
   <symbol id="i-breakfast" viewBox="0 0 64 64">
-    <path d="M12 30h32v8c0 9-7 16-16 16s-16-7-16-16z"/>
-    <path d="M44 34h3c4 0 6 2 6 5s-2 6-6 6h-4"/>
-    <path d="M8 56h40"/>
-    <path d="M21 24c-3-4 3-6 0-10M29 24c-3-4 3-6 0-10M37 24c-3-4 3-6 0-10"/>
+    <ellipse cx="30" cy="40" rx="24" ry="13"/>
+    <ellipse cx="30" cy="40" rx="18" ry="9"/>
+    <path d="M17 38c0-4 4-6 8-5 3-3 9-2 10 2 4 0 6 3 4 6-1 3-5 4-9 3-3 2-9 2-11-1-2 0-3-2-2-5z"/>
+    <circle cx="28" cy="38" r="3.5"/>
+    <path d="M44 14h10c2 0 3 2 2 4l-1 1v14H45V19l-1-1c-1-2 0-4 0-4z"/>
+    <path d="M48 22v6M51 22v6"/>
   </symbol>
 </svg>
 
@@ -611,7 +616,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
       <div class="mini-oval"><img src="images/lace-oval.webp" alt=""><span class="names">H &amp; B</span></div>
       <span class="caps">Összeházasodunk</span>
       <span class="pc-date">2027. augusztus 28.</span>
-      <span class="caps">Kunsági Major · Kerekegyháza</span>
+      <span class="caps">Kerekegyháza</span>
     </div>
   </div>
   <div class="pocket" id="pocket"><svg class="pocket-folds" id="folds" preserveAspectRatio="none"></svg></div>
@@ -636,7 +641,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
       </div>
       <h1 class="caps">Összeházasodunk</h1>
       <p class="hero-date">2027. augusztus 28.</p>
-      <p class="caps">Kunsági Major · Kerekegyháza</p>
+      <p class="caps">Kerekegyháza</p>
       <a class="hero-cue" href="#join">Görgess lejjebb</a>
     </div>
   </section>
@@ -703,8 +708,8 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
         <h2 class="script">Időpont és helyszín</h2>
       </div>
       <div class="facts">
-        <div class="fact"><svg class="icon"><use href="#i-date"/></svg><h3>Dátum</h3><p>2027. augusztus 28.<br>szombat</p></div>
         <div class="fact"><svg class="icon"><use href="#i-venue"/></svg><h3>Helyszín</h3><p>Kunsági Major<br>6041 Kerekegyháza, Kunpuszta 76.</p></div>
+        <div class="fact"><svg class="icon"><use href="#i-date"/></svg><h3>Dátum</h3><p>2027. augusztus 28–29.<br>szombat–vasárnap</p></div>
         <div class="fact"><svg class="icon"><use href="#i-bed"/></svg><h3>Szállás</h3><p>A helyszínen,<br>mindenkinek biztosítjuk</p></div>
       </div>
     </div>
@@ -718,6 +723,13 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     <div class="info-block">
       <div class="section-title">
         <h2 class="script">Dress code</h2>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#a3ad8a"></i>zsálya</div>
+        <div class="swatch"><i style="background:#cdbf9f"></i>homok</div>
+        <div class="swatch"><i style="background:#b9c6cf"></i>púderkék</div>
+        <div class="swatch"><i style="background:#e2c2ad"></i>barack</div>
+        <div class="swatch"><i style="background:#7d8763"></i>olíva</div>
       </div>
       <div class="prose">
         <p>Elegáns nyári öltözet, ami illik a természetközeli hangulathoz &amp; kényelmes cipő a fűre.</p>
@@ -747,7 +759,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
           <li><svg class="icon"><use href="#i-bed"/></svg><div><strong>Szállás</strong><span>Mindenkinek biztosítjuk a szállást a helyszínen.</span></div></li>
           <li><svg class="icon"><use href="#i-pool"/></svg><div><strong>Medence</strong><span>Lesz medence is, hozzatok fürdőruhát!</span></div></li>
           <li><svg class="icon"><use href="#i-walk"/></svg><div><strong>Minden egy helyen</strong><span>Minden sétatávolságon belül van.</span></div></li>
-          <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom és lovaskocsi</strong><span>A templomba az egyetlen kivétel: oda lovaskocsival megyünk.</span></div></li>
+          <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom</strong><span>A templom az egyetlen kivétel: oda lovaskocsival megyünk.</span></div></li>
         </ul>
       </div>
     </div>
@@ -846,8 +858,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
 
           <fieldset>
             <label class="label" for="song">Melyik számra táncolnál biztosan?</label>
-            <p class="hint">Nem kötelező, de a DJ hálás lesz érte.</p>
-            <input type="text" id="song" name="song" placeholder="pl. ABBA – Dancing Queen">
+            <input type="text" id="song" name="song" placeholder="pl. Daddy Yankee – Gasolina">
           </fieldset>
 
           <fieldset>
@@ -883,6 +894,10 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
         <p>Szeretnénk, ha a nagy napon a hozzánk legközelebb állók vennének körül minket. Ezért a meghívó azoknak szól, akiknek a neve a borítékon szerepel. Köszönjük, hogy megértitek!</p>
       </details>
       <details>
+        <summary>Jöhetnek a gyerekek?</summary>
+        <p>Természetesen! A gyerekeket is nagy szeretettel várjuk. A visszajelzésnél írjátok be őket is, és válasszatok nekik gyerekmenüt.</p>
+      </details>
+      <details>
         <summary>Mit hozzunk ajándékba?</summary>
         <p>A legszebb ajándék számunkra az, hogy velünk ünnepeltek. Otthonunk már tele van szeretettel (és bögrékkel), így tárgyi ajándékra nincs szükségünk.</p>
         <p>Ha szeretnétek, egy borítékkal az örökotthonunkhoz járulhattok hozzá, ahová a bögréket egyszer végleg kipakolhatjuk.</p>
@@ -890,6 +905,10 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
       <details>
         <summary>Hol alszunk?</summary>
         <p>A helyszínen! Mindenkinek biztosítjuk a szállást, mert szeretnénk, ha senkinek nem kellene korán hazaindulnia, és hajnalig együtt mulathatnánk. A párok kétfős szobában, a családok nagyobb apartmanban pihenhetik ki az ünneplést.</p>
+      </details>
+      <details>
+        <summary>Hozzunk fürdőruhát?</summary>
+        <p>Igen! A majorban medence is van, érdemes bekészíteni a fürdőruhát.</p>
       </details>
       <details>
         <summary>Kihez fordulhatunk kérdéssel?</summary>
