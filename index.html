@@ -306,8 +306,8 @@ p { margin: 0; }
 /* Story: ten polaroids, one per year, none covering another */
 .story-ovals { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 4vw, 56px); margin: 0 auto clamp(36px, 6vw, 56px); }
 .story-oval { position: relative; margin: 0; width: clamp(250px, 32vw, 390px); aspect-ratio: 760 / 940; }
-.story-oval:nth-child(1) { transform: rotate(-3deg); }
-.story-oval:nth-child(2) { transform: rotate(3deg) translateY(34px); }
+.story-oval { transform: rotate(-2deg); }
+.story-close { margin-top: 10px; font-family: var(--script); font-size: clamp(32px, 5vw, 42px); line-height: 1.3; color: var(--ink); }
 .story-oval .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: ellipse(35.2% 37.9% at 50% 50%); }
 .story-oval .frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(0.25) brightness(0.9) drop-shadow(0 1px 1px rgba(52, 54, 45, 0.7)) drop-shadow(0 6px 10px rgba(52, 54, 45, 0.25)); }
 
@@ -318,9 +318,6 @@ p { margin: 0; }
 .fact .icon { width: 76px; height: 76px; color: var(--sage-deep); }
 .fact h3 { font-family: var(--type); font-weight: 400; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
 .fact p { color: var(--ink-soft); line-height: 1.45; }
-.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 30px 0 26px; }
-.swatch { display: grid; justify-items: center; gap: 8px; font-family: var(--type); font-size: 12px; letter-spacing: 0.12em; color: var(--ink-soft); }
-.swatch i { width: 54px; height: 54px; box-shadow: inset 0 0 0 1px rgba(52, 54, 45, 0.1), 0 4px 10px -6px rgba(30, 38, 30, 0.5); }
 .wink { margin-top: 22px; font-style: italic; }
 .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: 0 auto; align-items: center; text-align: left; }
 .map-frame { width: 100%; aspect-ratio: 4 / 3; border: 8px solid #fdfbf6; filter: sepia(0.15); box-shadow: 0 14px 30px -18px rgba(30, 38, 30, 0.55); background: var(--paper-deep); }
@@ -332,8 +329,8 @@ p { margin: 0; }
 .practical .icon { width: 54px; height: 54px; color: var(--sage-deep); }
 .practical strong { display: block; font-weight: 600; }
 .practical span { color: var(--ink-soft); line-height: 1.45; }
-.program { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px clamp(18px, 4vw, 44px); margin: 8px auto 30px; max-width: 760px; }
-.program div { display: grid; justify-items: center; gap: 8px; font-family: var(--type); font-size: 13px; letter-spacing: 0.06em; color: var(--ink-soft); }
+.program { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 18px; margin: 8px auto 40px; max-width: 1000px; }
+.program li { display: grid; justify-items: center; align-content: start; gap: 10px; width: 150px; font-family: var(--type); font-size: 13px; line-height: 1.4; letter-spacing: 0.04em; color: var(--ink-soft); text-align: center; }
 .program .icon { width: 60px; height: 60px; color: var(--sage-deep); }
 .program-line { width: min(100%, 520px); height: 1px; margin: 0 auto 24px; background: repeating-linear-gradient(90deg, var(--sage) 0 6px, transparent 6px 12px); }
 
@@ -358,7 +355,7 @@ p { margin: 0; }
 .rsvp { position: relative; isolation: isolate; padding-block: clamp(110px, 12vw, 160px) clamp(80px, 10vw, 140px); }
 .rsvp-bg { position: absolute; top: 0; bottom: 0; left: 32%; right: 0; overflow: clip; }
 .rsvp-bg picture { display: block; position: sticky; top: 0; height: 100vh; }
-.rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 57% 40%; }
+.rsvp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; }
 .rsvp-inner { position: relative; margin-left: clamp(0px, 5vw, 96px); }
 .card {
   max-width: 600px;
@@ -432,7 +429,10 @@ select {
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font-weight: 300; font-size: 28px; line-height: 1; transition: transform 0.3s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq details p { padding-bottom: 20px; opacity: 0.94; }
+.faq details p { padding-bottom: 14px; opacity: 0.94; }
+.faq details p:last-child { padding-bottom: 22px; }
+.contacts { display: grid; gap: 4px; font-family: var(--type); font-size: 16px; }
+.contacts a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(235, 230, 217, 0.5); }
 
 footer { position: relative; isolation: isolate; padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: 10px; text-align: center; }
 footer .names { font-family: var(--hand); font-size: 64px; line-height: 1.3; padding-inline: 0.2em; }
@@ -451,15 +451,16 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   .lace-edge.up { top: -41px; }
   .lace-edge.down { bottom: -41px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .story-oval:nth-child(2) { transform: rotate(3deg); }
+  .program { gap: 26px 8px; }
+  .program li { width: calc(50% - 8px); }
   .map-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .venue .btn { justify-self: center; }
-  .rsvp { padding-top: 0; }
-  .rsvp-bg { position: relative; left: auto; height: 520px; margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); }
-  .rsvp-bg picture { position: static; height: 100%; }
-  .rsvp-bg img { object-position: 50% 50%; }
+  .rsvp { padding-top: 78svh; }
+  .rsvp-bg { left: 0; }
+  .rsvp-bg picture { height: 100svh; }
+  .rsvp-bg img { object-position: 50% 60%; }
   .rsvp-inner { margin-left: 0; }
-  .card { position: relative; margin-top: -110px; }
+  .card { position: relative; }
   .guest { grid-template-columns: 22px minmax(0, 1fr); }
   .guest select { grid-column: 2; }
   .summary div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -565,6 +566,40 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     <path d="M8 56c6-4 12-5 18-3s14 1 20-4 10-6 12-5"/>
     <path d="M18 54c-1-3 1-6 4-6 0 3-1 5-4 6zM34 53c0-3 3-5 6-4-1 3-3 5-6 4zM48 46c1-3 4-4 6-3-1 3-4 4-6 3z"/>
   </symbol>
+  <symbol id="i-arrive" viewBox="0 0 64 64">
+    <path d="M14 24h36c2 0 3 1 3 3v22c0 2-1 3-3 3H14c-2 0-3-1-3-3V27c0-2 1-3 3-3z"/>
+    <path d="M25 24v-5c0-2 1-3 3-3h8c2 0 3 1 3 3v5"/>
+    <path d="M11 34h42M22 24v28M42 24v28"/>
+    <path d="M30 34v5h4v-5"/>
+    <path d="M53 30c4 0 6 2 6 5s-2 5-5 5"/>
+    <circle cx="54" cy="44" r="3"/>
+  </symbol>
+  <symbol id="i-vows" viewBox="0 0 64 64">
+    <circle cx="26" cy="26" r="9"/><circle cx="26" cy="26" r="7"/>
+    <circle cx="37" cy="26" r="9"/><circle cx="37" cy="26" r="7"/>
+    <path d="M31.5 13l2-3 2 3-2 2z"/>
+    <path d="M4 46c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 6-2 8-1M10 54c4-3 8-3 12 0s8 3 12 0 8-3 12 0 6 2 8 1"/>
+    <path d="M52 44V30m4 13V34m-8 10V36"/>
+    <path d="M50.5 30c0-4 3-4 3 0v6c0 3-3 3-3 0z"/>
+  </symbol>
+  <symbol id="i-dinner" viewBox="0 0 64 64">
+    <circle cx="32" cy="34" r="16"/><circle cx="32" cy="34" r="11"/>
+    <path d="M8 16v10c0 2 1 3 3 3s3-1 3-3V16M11 16v38"/>
+    <path d="M56 16c-4 2-5 8-5 14 0 2 1 3 3 3h2V16zM56 33v21"/>
+    <path d="M27 31c2-3 6-4 9-2"/>
+  </symbol>
+  <symbol id="i-sleep" viewBox="0 0 64 64">
+    <path d="M34 12a18 18 0 1 0 18 24 15 15 0 1 1-18-24z"/>
+    <path d="M44 10h7l-7 8h7M52 22h5l-5 6h5"/>
+    <path d="M14 14v4m-2-2h4M10 30v3m-1.5-1.5h3"/>
+    <path d="M10 56c6-3 14-3 22-1s16 1 22-2"/>
+  </symbol>
+  <symbol id="i-breakfast" viewBox="0 0 64 64">
+    <path d="M12 30h32v8c0 9-7 16-16 16s-16-7-16-16z"/>
+    <path d="M44 34h3c4 0 6 2 6 5s-2 6-6 6h-4"/>
+    <path d="M8 56h40"/>
+    <path d="M21 24c-3-4 3-6 0-10M29 24c-3-4 3-6 0-10M37 24c-3-4 3-6 0-10"/>
+  </symbol>
 </svg>
 
 <div class="scroll-thumb" id="scroll-thumb" aria-hidden="true"></div>
@@ -611,19 +646,18 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     <article class="letter">
       <img class="letter-seal" src="images/seal.webp" alt="">
       <header class="letter-head">
-        <h2 class="script">Csatlakozzatok hozzánk</h2>
-        <p class="typed">ünnepeljük együtt az új fejezetet</p>
+        <h2 class="script">Meghívó</h2>
       </header>
       <div class="oval-photo">
         <img class="photo" src="images/oval.jpg" alt="Balázs arcon csókolja a nevető Hannát a Duna-parton">
         <img class="frame" src="images/lace-oval.webp" alt="">
       </div>
       <div class="letter-text">
-        <p>Kedves Mindannyian!</p>
-        <p>Tíz évvel ezelőtt kezdődött a közös történetünk. Most, a tizedik évfordulónkon, egy életre is igent mondunk egymásnak.</p>
-        <p>Ezt a napot azokkal szeretnénk tölteni, akik a legtöbbet jelentik nekünk: veletek.</p>
-        <p>Lent mindent megtaláltok, ami a nagy naphoz kell: a helyszínt, a tudnivalókat és a visszajelzést.</p>
-        <p class="letter-close">Szeretettel,</p>
+        <p>Kedves Szeretteink!</p>
+        <p>Közel tíz évvel ezelőtt egymást választottuk, és azóta is minden nap megerősít minket ebben a döntésben.</p>
+        <p>Hálásak vagyunk a sok közös élményért, amelyben már most részünk lehetett, és az életért, amelyet együtt élhetünk.</p>
+        <p>Ezt az életet, ezt az első közös tíz évet és ezt a szerelmet szeretnénk most közösen ünnepelni, Veletek, akik a legtöbbet jelentitek nekünk.</p>
+        <p class="letter-close">Szeretettel meghívunk az Esküvőnkre,</p>
       </div>
       <p class="signature">Hanna &amp; Balázs</p>
     </article>
@@ -644,15 +678,18 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
   <section class="section paper wrap" id="story" data-bar="#efeadf">
     <div class="lace-edge down" aria-hidden="true"></div>
     <div class="section-title">
-      <h2 class="script">Történetünk</h2>
-      <p class="caps">tíz év együtt</p>
+      <h2 class="script">Történetünk…</h2>
     </div>
     <div class="story-ovals">
       <figure class="story-oval"><img class="photo" src="images/story-a.jpg" alt="Hanna és Balázs nevetve ölelkeznek a Duna-parton" loading="lazy"><img class="frame" src="images/lace-oval.webp" alt=""></figure>
-      <figure class="story-oval"><img class="photo" src="images/story-b.jpg" alt="Hanna és Balázs összeérintik az orrukat a lemenő napban" loading="lazy"><img class="frame" src="images/lace-oval.webp" alt=""></figure>
     </div>
     <div class="prose">
-      <p>Tíz év közös nevetés, kaland és rengeteg emlék van mögöttünk. Idén nyáron a következő fejezetet kezdjük el, és szeretnénk, ha ott lennétek mellettünk.</p>
+      <p>…a gimnáziumban kezdődött, egy közös órán. Akkor még valószínűleg nem sejtettük, hogy ebből egyszer egy egész élet lesz.</p>
+      <p>Azóta együtt felnőttünk. Végigkísértük egymást az egyetemi éveken, és egyszerre írtunk szakdolgozatot. Megismerkedtünk a munka varázslatos világával, és nem is egyszer, hanem kétszer teremtettünk igazi otthont magunknak.</p>
+      <p>Közben rengeteget beszélgettünk, utaztunk, nevettünk, és néha sírtunk is (leginkább Hanna).</p>
+      <p>A lánykérés nem az Eiffel-toronynál és nem is a piramisoknál történt, hanem abban az otthonban, ahol szeretjük a hétköznapjainkat. Hanna igent mondott, és ezúttal még Balázs szeme is könnyezett.</p>
+      <p>A következő úti cél: Kerekegyháza. Útlevél most nem kell, csak Ti.</p>
+      <p class="story-close">Nevessünk, sírjunk és mulassunk együtt!</p>
     </div>
   </section>
 
@@ -681,21 +718,10 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     <div class="info-block">
       <div class="section-title">
         <h2 class="script">Dress code</h2>
-        <p class="caps">elegáns · nyári · könnyed</p>
       </div>
       <div class="prose">
-        <p>Elegáns, mégis könnyed nyári öltözetre gondoltunk, ami illik a szabadtéri, természetközeli hangulathoz. Lenvászon, laza szabás, kényelmes cipő a fűre.</p>
-      </div>
-      <div class="swatches">
-        <div class="swatch"><i style="background:#a3ad8a"></i>zsálya</div>
-        <div class="swatch"><i style="background:#cdbf9f"></i>homok</div>
-        <div class="swatch"><i style="background:#b9c6cf"></i>púderkék</div>
-        <div class="swatch"><i style="background:#e2c2ad"></i>barack</div>
-        <div class="swatch"><i style="background:#7d8763"></i>olíva</div>
-      </div>
-      <div class="prose">
-        <p>Egy kérésünk van: kerüljétek a fehéret, a feketét és a pirosat.</p>
-        <p class="wink">A fehér a menyasszonyé, a fekete túl komoly egy nyári kerti partihoz, a pirosat pedig hagyjuk meg a pipacsoknak.</p>
+        <p>Elegáns nyári öltözet, ami illik a természetközeli hangulathoz &amp; kényelmes cipő a fűre.</p>
+        <p class="wink">A fehér a menyasszonyé, a fekete túl komoly egy nyári esküvőhöz, a pirosat pedig hagyjuk meg a pipacsoknak.</p>
       </div>
     </div>
   </section>
@@ -721,7 +747,7 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
           <li><svg class="icon"><use href="#i-bed"/></svg><div><strong>Szállás</strong><span>Mindenkinek biztosítjuk a szállást a helyszínen.</span></div></li>
           <li><svg class="icon"><use href="#i-pool"/></svg><div><strong>Medence</strong><span>Lesz medence is, hozzatok fürdőruhát!</span></div></li>
           <li><svg class="icon"><use href="#i-walk"/></svg><div><strong>Minden egy helyen</strong><span>Minden sétatávolságon belül van.</span></div></li>
-          <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom és lovaskocsi</strong><span>A templomi szertartás és a lovaskocsizás is a nap része.</span></div></li>
+          <li><svg class="icon"><use href="#i-church"/></svg><div><strong>Templom és lovaskocsi</strong><span>A templomba az egyetlen kivétel: oda lovaskocsival megyünk.</span></div></li>
         </ul>
       </div>
     </div>
@@ -735,16 +761,23 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
         <h2 class="script">A nap programja</h2>
         <p class="caps">hamarosan</p>
       </div>
-      <div class="program">
-        <div><svg class="icon"><use href="#i-church"/></svg>szertartás</div>
-        <div><svg class="icon"><use href="#i-carriage"/></svg>lovaskocsi</div>
-        <div><svg class="icon"><use href="#i-glasses"/></svg>koccintás</div>
-        <div><svg class="icon"><use href="#i-cake"/></svg>torta</div>
-        <div><svg class="icon"><use href="#i-music"/></svg>tánc</div>
-      </div>
+      <ol class="program">
+        <li><svg class="icon"><use href="#i-arrive"/></svg><span>Érkezés &amp; szállás elfoglalása</span></li>
+        <li><svg class="icon"><use href="#i-glasses"/></svg><span>Koccintás &amp; beszélgetés</span></li>
+        <li><svg class="icon"><use href="#i-vows"/></svg><span>Fogadalomtétel a tóparton</span></li>
+        <li><svg class="icon"><use href="#i-carriage"/></svg><span>Lovaskocsizás a templomhoz</span></li>
+        <li><svg class="icon"><use href="#i-church"/></svg><span>Szertartás</span></li>
+        <li><svg class="icon"><use href="#i-dinner"/></svg><span>Vacsora</span></li>
+        <li><svg class="icon"><use href="#i-music"/></svg><span>Tánc</span></li>
+        <li><svg class="icon"><use href="#i-cake"/></svg><span>Torta</span></li>
+        <li><svg class="icon"><use href="#i-sleep"/></svg><span>Alvás</span></li>
+        <li><svg class="icon"><use href="#i-breakfast"/></svg><span>Közös reggeli</span></li>
+        <li><svg class="icon"><use href="#i-pool"/></svg><span>Medencézés</span></li>
+      </ol>
       <div class="program-line"></div>
       <div class="prose">
-        <p>A pontos időbeosztást még csiszolgatjuk. Maradjatok velünk, hamarosan itt találjátok!</p>
+        <p>A pontos időbeosztás még kidolgozás alatt…</p>
+        <p>Maradjatok velünk, hamarosan itt találjátok!</p>
       </div>
     </div>
   </section>
@@ -812,6 +845,12 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
           </div>
 
           <fieldset>
+            <label class="label" for="song">Melyik számra táncolnál biztosan?</label>
+            <p class="hint">Nem kötelező, de a DJ hálás lesz érte.</p>
+            <input type="text" id="song" name="song" placeholder="pl. ABBA – Dancing Queen">
+          </fieldset>
+
+          <fieldset>
             <label class="label" for="message">Üzennétek nekünk valamit?</label>
             <textarea id="message" name="message"></textarea>
           </fieldset>
@@ -840,24 +879,22 @@ footer .caps { font-size: 13px; color: var(--ink-soft); }
     </div>
     <div class="faq-list">
       <details>
-        <summary>Jöhetnek a gyerekek?</summary>
-        <p>Természetesen! A gyerekeket is nagy szeretettel várjuk. A visszajelzésnél írjátok be őket is, és válasszatok nekik gyerekmenüt.</p>
+        <summary>Hozhatok kísérőt?</summary>
+        <p>Szeretnénk, ha a nagy napon a hozzánk legközelebb állók vennének körül minket. Ezért a meghívó azoknak szól, akiknek a neve a borítékon szerepel. Köszönjük, hogy megértitek!</p>
       </details>
       <details>
-        <summary>Mivel lephetünk meg titeket?</summary>
-        <p>A legnagyobb ajándék, hogy ott lesztek velünk. Ha mégis szeretnétek valamivel kedveskedni: most kezdjük el közös életünket, így egy borítékba rejtett hozzájárulásnak örülnénk a legjobban, amivel az első közös lépéseinket segítitek.</p>
+        <summary>Mit hozzunk ajándékba?</summary>
+        <p>A legszebb ajándék számunkra az, hogy velünk ünnepeltek. Otthonunk már tele van szeretettel (és bögrékkel), így tárgyi ajándékra nincs szükségünk.</p>
+        <p>Ha szeretnétek, egy borítékkal az örökotthonunkhoz járulhattok hozzá, ahová a bögréket egyszer végleg kipakolhatjuk.</p>
       </details>
       <details>
         <summary>Hol alszunk?</summary>
-        <p>A helyszínen, mindenkinek biztosítjuk a szállást. Nem kell taxira vagy hazaútra gondolnotok, nyugodtan ünnepelhettek velünk hajnalig.</p>
-      </details>
-      <details>
-        <summary>Hozzunk fürdőruhát?</summary>
-        <p>Igen! A majorban medence is van, érdemes bekészíteni a fürdőruhát.</p>
+        <p>A helyszínen! Mindenkinek biztosítjuk a szállást, mert szeretnénk, ha senkinek nem kellene korán hazaindulnia, és hajnalig együtt mulathatnánk. A párok kétfős szobában, a családok nagyobb apartmanban pihenhetik ki az ünneplést.</p>
       </details>
       <details>
         <summary>Kihez fordulhatunk kérdéssel?</summary>
-        <p>Bármilyen kérdéssel keressetek minket bátran, Hannát vagy Balázst, telefonon vagy üzenetben.</p>
+        <p>Bármilyen kérdéssel keressetek minket bátran!</p>
+        <p class="contacts"><span>Balázs: <a href="tel:+36703858753">+36 70 385 8753</a></span><span>Hanna: <a href="tel:+36703858571">+36 70 385 8571</a></span></p>
       </details>
     </div>
   </section>
@@ -973,6 +1010,7 @@ function renderSummary(answer) {
     rows.push(["Éjszakára", answer.overnight || "–"]);
     rows.push(["Allergia", answer.allergies || "–"]);
   }
+  if (answer.song) rows.push(["Zenekérés", answer.song]);
   if (answer.message) rows.push(["Üzenet", answer.message]);
 
   const summary = document.getElementById("summary");
@@ -1027,6 +1065,7 @@ function fillForm(answer) {
   renderGuests();
   form.overnight.value = answer.overnight;
   form.allergies.value = answer.allergies;
+  form.song.value = answer.song || "";
   form.message.value = answer.message;
 }
 
@@ -1064,6 +1103,7 @@ form.addEventListener("submit", async e => {
     guests: attending ? guests.map(g => ({ name: g.name.trim(), menu: g.menu })) : [],
     overnight: attending ? form.overnight.value : "",
     allergies: attending ? form.allergies.value.trim() : "",
+    song: form.song.value.trim(),
     message: form.message.value.trim()
   };
 
@@ -1078,6 +1118,7 @@ form.addEventListener("submit", async e => {
     guests: answer.guests.map(g => g.name + " (" + g.menu + ")").join("; "),
     overnight: answer.overnight,
     allergies: answer.allergies,
+    song: answer.song,
     message: answer.message
   };
 

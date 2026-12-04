@@ -1,8 +1,8 @@
 const SHEET_NAME = "Visszajelzések";
 const LOG_NAME = "Napló";
 const DEADLINE = new Date("2027-07-31T23:59:59+02:00");
-const HEADERS = ["Azonosító", "Első válasz", "Utolsó módosítás", "Család", "Részt vesz", "Létszám", "Hagyományos", "Vegetáriánus", "Gyerekmenü", "Vendégek", "Éjszakára marad", "Allergia", "Üzenet"];
-const LOG_HEADERS = ["Időpont", "Azonosító", "Család", "Részt vesz", "Létszám", "Hagyományos", "Vegetáriánus", "Gyerekmenü", "Vendégek", "Éjszakára marad", "Allergia", "Üzenet"];
+const HEADERS = ["Azonosító", "Első válasz", "Utolsó módosítás", "Család", "Részt vesz", "Létszám", "Hagyományos", "Vegetáriánus", "Gyerekmenü", "Vendégek", "Éjszakára marad", "Allergia", "Üzenet", "Zenekérés"];
+const LOG_HEADERS = ["Időpont", "Azonosító", "Család", "Részt vesz", "Létszám", "Hagyományos", "Vegetáriánus", "Gyerekmenü", "Vendégek", "Éjszakára marad", "Allergia", "Üzenet", "Zenekérés"];
 
 function doGet() {
   return ContentService.createTextOutput("A visszajelzés-szolgáltatás működik.");
@@ -25,7 +25,8 @@ function doPost(e) {
     asText(data.guests),
     asText(data.overnight),
     asText(data.allergies),
-    asText(data.message)
+    asText(data.message),
+    asText(data.song)
   ];
 
   const lock = LockService.getScriptLock();
@@ -53,9 +54,7 @@ function doPost(e) {
 function getSheet(name, headers) {
   const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = spreadsheet.getSheetByName(name) || spreadsheet.insertSheet(name);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers);
-  }
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
   return sheet;
 }
 
